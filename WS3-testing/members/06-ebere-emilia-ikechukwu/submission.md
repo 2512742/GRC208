@@ -18,11 +18,11 @@ Paste into the E-Campus rich-text field. Describe your tasks, decisions and cont
 - QA lead: test catalogue and results (WS3)
 
 **Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- [Ran T01 to T32 on the live site; record the actual result of each in report section 4.1]
+- [Ran T01 to T11 on the live site; record the actual result of each in report section 4.1]
 - [Your test record file in `WS3-testing/`]
 
 **Decisions I made or influenced, and why:**
-- [How you decided pass or fail for a test, or a test you added]
+- [I decide Pass if the live site behaved exactly as the test expected example score 4x5=20, refused without asset/file, history showed Residual 8. if this did not match, i would record Fail]
 
 **What I can explain at the defence:**
 - The test plan and what each group of tests proves (report section 4)
