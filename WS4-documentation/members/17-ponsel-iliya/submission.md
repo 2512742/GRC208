@@ -1,12 +1,6 @@
+# Ponsel Iliya (2025/GCR/12779) · WS4 Documentation
 
-
-# E-Campus submission: Ponsel Iliya
-
-| | |
-|---|---|
-| Registration number | 2025/GCR/12779 |
-| Workstream | WS4 Documentation |
-| Assigned role | Report editor, section 1 and final PDF |
+Paste section 1 into the E-Campus "Additional information / your contribution" box and section 2 into the AI-use declaration. Edit both so every sentence is true for you.
 
 ## 1. Additional information / your contribution
 
@@ -36,25 +30,6 @@
 
 ## 2. AI-use declaration
 
-- [x] I used an AI-enabled tool while preparing this work.
-
 **Tools used:** ChatGPT (OpenAI).
 
 **How I used them:** I used ChatGPT to review the wording and structure of the cover page and Section 1, suggest clarity and consistency improvements, and prepare an edited working copy. I checked the suggestions against the existing project report and retained the team's stated scenario, objectives, scope and requirements. I reviewed the edited text before using it. The tool assisted with editing; it did not verify project implementation or testing results.
-
-## 3. Pre-submission checklist
-
-- [ ] Abstract pasted from the frozen WS5 version
-- [ ] Project documentation PDF uploaded
-- [ ] Contribution pasted into E-Campus
-- [ ] Slides PDF uploaded
-- [ ] Video HTTPS link pasted and verified
-- [x] AI-use declaration completed
-- [ ] Draft saved and evidence reviewed on E-Campus
-- [ ] Wallet has at least NGN 1,000
-
-## 4. Submission receipt
-
-| Final submitted (date, time WAT) | Receipt / reference | Checked by WS6 |
-|---|---|---|
-| | | |

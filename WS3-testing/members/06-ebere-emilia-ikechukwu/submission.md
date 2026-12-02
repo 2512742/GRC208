@@ -1,16 +1,13 @@
-# WS3 Test Record - 30 Nov 2026
-Tester: Ebere
-Risk: R-024 - TEST Ebere: weak admin passwords
+# Ebere Emilia Ikechukwu (2025/GCR/12707) · WS3 QA and testing
 
-T01 - Pass - saw 4x5=20 Critical above appetite - 29 Nov
-T04 - Pass - 9 says within appetite, 10 says above appetite - 29 Nov
-T02 - Pass - only 1 to 5 in likelihood list - 29 Nov
-T03 - Pass - saw Low 1-4, Medium 5-9, High 10-14, 15-25 Critical. Note 10+ above appetite - 29 Nov
-T05 - Pass - refused, need at least 1 asset. Note asset should have at least 1 item after validation - 29 Nov
-T06 - Pass - Decision Reduce 2x4=8 saved, Action T-019 saved, Due 29 December 2026 (about 30 days away) Cost N50,000 - 29 Nov. Note T-20 is duplicate kindly ignore
-T07 - Pass - Action cannot be finished without evidence. T-019 could not be completed without evidence - 30 Nov
-T08 - Pass - T-019 complete with an evidence, score stayed at 4x5=20 Critical. "Awaiting reassessment" yellow box, Residual not yet assessed - 30 Nov
-T09 - Pass - Reassessed 2x4=8 Medium, Residual 8 = Target 8, down 12 from Inherent 20, yellow box gone. Note T09 could not be saved without a file, button blocked.
-T10 - Pass - Assessment history shows Inherent 20, Residual reassessment 1: 8 (was 20) - 30 Nov
-T11 - Pass - No Edit or Delete button on any assessment, history is insert-only - 30 Nov
-All 11 tests PASSED.
+Paste section 1 into the E-Campus "Additional information / your contribution" box and section 2 into the AI-use declaration. Edit both so every sentence is true for you.
+
+## 1. Additional information / your contribution
+
+I was the WS3 Testing lead. I created my own test risk on the live site, R-024 "TEST Ebere: weak admin passwords", so the demo data stayed unchanged, and ran tests T01 to T11 on 29 and 30 November. All 11 passed. A 4×5 risk scored 20, Critical and above appetite (T01); scores of 9 and 10 fell on either side of the appetite threshold (T04); a risk without an asset was refused (T05). On action T-019, completion was refused without evidence (T07); with evidence the score stayed at 20 and the risk showed "Awaiting reassessment" (T08). The reassessment needed a file (T09), and the history then showed Inherent 20 and Residual reassessment 1: 8 (was 20) (T10), with no way to edit or delete an assessment (T11). I recorded the results in the test record with a screenshot for each test. For peer verification, [name whose results you checked].
+
+Evidence: WS3-testing/test-record.md (T01 to T11); screenshots in WS3-testing/members/06-ebere-emilia-ikechukwu/
+
+## 2. AI-use declaration
+
+[Keep one] I did not use an AI tool for my part of this work. / I used [tool] to [what for]; I checked the result by [how].

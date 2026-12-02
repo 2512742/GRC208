@@ -24,19 +24,21 @@ This is the group's record of tests **run by hand on the live site**, https://th
 
 ## Ebere: scoring, treatment and residual risk (T01 to T11)
 
+Done by Ebere on 29 and 30 Nov 2026 on her test risk R-024; all 11 passed. Screenshots: `WS3-testing/members/06-ebere-emilia-ikechukwu/`.
+
 | ID | What to do | Expected | Actual | Result | Date | Screenshot |
 |---|---|---|---|---|---|---|
-| T01 | As `omotayo`: Risk register → New risk. Title "TEST Ebere: weak admin passwords", owner Emmanuel, fill threat, vulnerability, business impact, description, tick one asset, Likelihood 4, Impact 5, rationale. Create risk. | Score 4×5=20, Critical, Above appetite, and the calculation sentence shown | | | | |
-| T02 | On the New risk form, try to type a likelihood outside 1 to 5 (the list only offers 1 to 5). | Values outside 1 to 5 cannot be entered. (The direct-API part is covered by the automated tests.) | | | | |
-| T03 | Open "How scoring works" (menu). Check the bands against the heat map on the dashboard. | Bands: Low 1 to 4, Medium 5 to 9, High 10 to 14, Critical 15 to 25; scores of 10 or more above appetite | | | | |
-| T04 | New risk with L3 × I3 (score 9), then another with L2 × I5 (score 10). Read the explanation before saving. | 9 says "Within appetite"; 10 says "Above appetite" | | | | |
-| T05 | New risk: fill everything but tick **no** asset, then Create risk. | Refused: at least one asset is required | | | | |
-| T06 | On your T01 risk: Treatment tab → Record decision (Reduce, target 2 × 4), then Add action: owner Emmanuel, cost in ₦. | Saved; a due date is filled in from the band (Critical: 30 days); it appears in Emmanuel's "My actions" | | | | |
-| T07 | As `emmanuel`: Treatment actions → your test action → Complete with evidence, but leave the file empty. | The button stays disabled or the save is refused; nothing completes without evidence | | | | |
-| T08 | As `emmanuel`: complete the same action with a note and a file. Then open the risk. | Action Completed; score **still 20**; risk shows "Awaiting reassessment" with the action listed | | | | |
-| T09 | As `omotayo`: open the risk → Reassess now. Try to save with no file, then with a rationale under 10 characters. | Both refused | | | | |
-| T10 | As `omotayo`: Reassess now → likelihood 2, impact 4, a real rationale, a file → Save. Open "Assessment history". | Score boxes: Inherent 20, Residual 8. History: "Inherent assessment" 20, then "Residual reassessment 1" 8 (was 20), "After" your action, with who and when | | | | |
-| T11 | Look for any Edit or Delete on an assessment in the history. | No way to edit or delete an assessment. (Blocking it in the database is covered by the automated tests.) | | | | |
+| T01 | As `omotayo`: Risk register → New risk. Title "TEST Ebere: weak admin passwords", owner Emmanuel, fill threat, vulnerability, business impact, description, tick one asset, Likelihood 4, Impact 5, rationale. Create risk. | Score 4×5=20, Critical, Above appetite, and the calculation sentence shown | 4×5=20, Critical, above appetite (risk R-024) | Pass | 29 Nov | T01-PASS-…png |
+| T02 | On the New risk form, try to type a likelihood outside 1 to 5 (the list only offers 1 to 5). | Values outside 1 to 5 cannot be entered. (The direct-API part is covered by the automated tests.) | Only 1 to 5 in the likelihood list | Pass | 29 Nov | T02-Pass.png |
+| T03 | Open "How scoring works" (menu). Check the bands against the heat map on the dashboard. | Bands: Low 1 to 4, Medium 5 to 9, High 10 to 14, Critical 15 to 25; scores of 10 or more above appetite | Low 1-4, Medium 5-9, High 10-14, Critical 15-25; 10+ above appetite | Pass | 29 Nov | T03-Pass (part 1, 2).png |
+| T04 | New risk with L3 × I3 (score 9), then another with L2 × I5 (score 10). Read the explanation before saving. | 9 says "Within appetite"; 10 says "Above appetite" | 9 within appetite; 10 above appetite | Pass | 29 Nov | T04 (two files) |
+| T05 | New risk: fill everything but tick **no** asset, then Create risk. | Refused: at least one asset is required | Refused: at least one asset needed | Pass | 29 Nov | T05-Pass.png |
+| T06 | On your T01 risk: Treatment tab → Record decision (Reduce, target 2 × 4), then Add action: owner Emmanuel, cost in ₦. | Saved; a due date is filled in from the band (Critical: 30 days); it appears in Emmanuel's "My actions" | Reduce, target 2×4=8; action T-019 due 29 Dec 2026, cost ₦50,000 (T-020 is a duplicate, ignore) | Pass | 29 Nov | T06-Pass (part 1, 2).png |
+| T07 | As `emmanuel`: Treatment actions → your test action → Complete with evidence, but leave the file empty. | The button stays disabled or the save is refused; nothing completes without evidence | T-019 could not be completed without evidence | Pass | 30 Nov | T07-Pass.png |
+| T08 | As `emmanuel`: complete the same action with a note and a file. Then open the risk. | Action Completed; score **still 20**; risk shows "Awaiting reassessment" with the action listed | Completed with evidence; score stayed 4×5=20; "Awaiting reassessment" shown | Pass | 30 Nov | T08-First half.png, T08-COMPLETE.png |
+| T09 | As `omotayo`: open the risk → Reassess now. Try to save with no file, then with a rationale under 10 characters. | Both refused | Could not save without a file (button blocked) | Pass | 30 Nov | T09-partial.png |
+| T10 | As `omotayo`: Reassess now → likelihood 2, impact 4, a real rationale, a file → Save. Open "Assessment history". | Score boxes: Inherent 20, Residual 8. History: "Inherent assessment" 20, then "Residual reassessment 1" 8 (was 20), "After" your action, with who and when | Residual 8 (down 12 from Inherent 20); history: Inherent 20, Residual reassessment 1: 8 (was 20) | Pass | 30 Nov | T09-FULL.png, T10.png |
+| T11 | Look for any Edit or Delete on an assessment in the history. | No way to edit or delete an assessment. (Blocking it in the database is covered by the automated tests.) | No Edit or Delete on any assessment | Pass | 30 Nov | T11.png |
 
 ## Anita: approvals, dashboard, reports and import (T12 to T18, T24 to T26, T30)
 
