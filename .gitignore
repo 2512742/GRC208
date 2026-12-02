@@ -18,7 +18,7 @@ docs/reference/
 .~lock.*#
 .DS_Store
 Thumbs.db
-
+proxy/
 # ── Archives and editor folders ──
 *.zip
 .vscode/

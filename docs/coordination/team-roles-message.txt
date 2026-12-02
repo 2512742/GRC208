@@ -40,6 +40,7 @@ EVERYONE
 3. Fill the [brackets] that belong to you in the report
 
 KEY DATES
+• 27 Nov: upload your contributions to your workstream folder on GitHub, before our next meeting on 29 Nov
 • 8 Dec: methodology final
 • 11 Dec: slides and video final
 • 12 Dec: report PDF final; everyone's contribution written
@@ -48,4 +49,4 @@ KEY DATES
 
 Want to help with the code? Send me your GitHub username: https://github.com/2512742/GRC208
 
-Questions? Ask here, or at Omotayo's next meeting. Thank you all! 🙏
+Questions? Ask here, or at Our next meeting. Thank you all! 🙏
