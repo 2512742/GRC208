@@ -12,21 +12,11 @@ Shared items (the same for everyone) are listed in `docs/submission-guide.md`. T
 
 Paste into the E-Campus rich-text field. Describe your tasks, decisions and contribution. It must match your row in report section 6.2 and in `docs/contributions.md`.
 
-*Guide drafted by Ocen (26 Nov 2026) so everyone knows what is expected. Keep only what is true for you, replace every [bracket] with your real work and its evidence, delete the rest, then rewrite it in your own words. Evidence means something anyone can check: a GitHub commit or file, a test ID (T01 to T32), a report section, or a screenshot ID (E01 to E22, D1, D2).*
+*Draft written by Ocen in the style of our earlier labs. Change anything that is not true for you, add what is missing, keep it short, then paste the paragraph (and the evidence line) into the "Additional information / your contribution" box.*
 
-**Tasks I was responsible for:**
-- Treatment plan and regulatory/control mapping (WS2)
+I was a member of WS2 Risk framework, responsible for the treatment plan and the regulatory and control mapping. I checked that each risk is linked to the right obligations (NDPA 2023, CBN, SEC Nigeria and PCI DSS v4.0) and that each treatment action in alajo_treatments.csv names a fitting framework control, such as ISO 27001, NIST CSF or CIS. [Name one mapping you corrected or confirmed.] One decision I influenced was to link every action to a control, so the plan can be traced to recognised standards. For peer verification, I checked Edna's reworded risks against the obligations they are linked to.
 
-**Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- [Confirmed the regulatory clauses (NDPA, CBN, SEC, PCI DSS); list what you checked or corrected]
-- [Checked the treatment actions in `sample_data/alajo_treatments.csv` and their controls]
-
-**Decisions I made or influenced, and why:**
-- [A mapping or treatment decision you made, and why]
-
-**What I can explain at the defence:**
-- How each risk links to obligations and each action to framework controls
-- The four treatment strategies: reduce, accept, transfer, avoid
+Evidence: WS1-development/app/sample_data/alajo_treatments.csv; risk pages, Assets and obligations section
 
 ## 2. AI-use declaration
 

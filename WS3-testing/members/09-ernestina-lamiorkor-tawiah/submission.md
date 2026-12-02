@@ -12,21 +12,11 @@ Shared items (the same for everyone) are listed in `docs/submission-guide.md`. T
 
 Paste into the E-Campus rich-text field. Describe your tasks, decisions and contribution. It must match your row in report section 6.2 and in `docs/contributions.md`.
 
-*Guide drafted by Ocen (26 Nov 2026) so everyone knows what is expected. Keep only what is true for you, replace every [bracket] with your real work and its evidence, delete the rest, then rewrite it in your own words. Evidence means something anyone can check: a GitHub commit or file, a test ID (T01 to T32), a report section, or a screenshot ID (E01 to E22, D1, D2).*
+*Draft written by Ocen in the style of our earlier labs. Change anything that is not true for you, add what is missing, keep it short, then paste the paragraph (and the evidence line) into the "Additional information / your contribution" box.*
 
-**Tasks I was responsible for:**
-- Security and access-control testing; evidence register (WS3)
+I was a member of WS3 Testing, responsible for security and access-control testing. I ran the security tests on the live site (T19 to T23, T27 to T29, T31 and T32 in test-record.md). As the auditor I could view but not edit or approve, I could not open another owner's action, an evidence link did not work once signed out, and bad uploads (a .exe, a renamed .exe, and a file over 4 MB) were refused. I ran Verify integrity on the audit log and it reported the chain intact (E16). [Write your results.] One decision I influenced was [describe one]. For peer verification, I checked Anita's approval results.
 
-**Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- [Security tests you ran: auditor editing (E15), self-approval (E11), bad uploads; dates and results]
-- [Checked the evidence screenshots E01 to E22 against the tests]
-
-**Decisions I made or influenced, and why:**
-- [A security issue you raised and how it was handled]
-
-**What I can explain at the defence:**
-- Segregation of duties enforced on the server (E11)
-- How the hash-chained audit log detects tampering (E16)
+Evidence: WS3-testing/test-record.md (my rows); screenshots E11, E15, E16
 
 ## 2. AI-use declaration
 

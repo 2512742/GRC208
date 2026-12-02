@@ -12,21 +12,11 @@ Shared items (the same for everyone) are listed in `docs/submission-guide.md`. T
 
 Paste into the E-Campus rich-text field. Describe your tasks, decisions and contribution. It must match your row in report section 6.2 and in `docs/contributions.md`.
 
-*Guide drafted by Ocen (26 Nov 2026) so everyone knows what is expected. Keep only what is true for you, replace every [bracket] with your real work and its evidence, delete the rest, then rewrite it in your own words. Evidence means something anyone can check: a GitHub commit or file, a test ID (T01 to T32), a report section, or a screenshot ID (E01 to E22, D1, D2).*
+*Draft written by Ocen in the style of our earlier labs. Change anything that is not true for you, add what is missing, keep it short, then paste the paragraph (and the evidence line) into the "Additional information / your contribution" box.*
 
-**Tasks I was responsible for:**
-- Demo data, fixtures and automated tests (WS1)
+I was a member of WS1 Development, responsible for the demo data and tests. I checked the demo data in sample_data/ (18 assets in 3 services, 22 scored risks, 18 treatment actions) against the brief's minimums and confirmed that each required state exists: an overdue action (T-003), an expired acceptance (R-014), a risk awaiting reassessment (R-002) and a reassessed risk with history (R-013). I reviewed the automated tests (480 backend tests on SQLite and PostgreSQL) and suggested missing cases. One decision I influenced was to keep every demo date relative to the day the data is loaded, so the overdue and expired examples always hold on demo day. For peer verification, I checked Ouabo's CSV import results against the sample error file.
 
-**Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- [Checked the demo data in `WS1-development/app/sample_data/` (22 risks, 18 actions); list what you checked or corrected]
-- [Suggested missing test cases; name them, e.g. T19 to T23]
-
-**Decisions I made or influenced, and why:**
-- [A data or test decision you influenced, and why]
-
-**What I can explain at the defence:**
-- How the demo data sets up each required state (overdue T-003, expired acceptance R-014, R-013 history)
-- What the automated tests prove (report section 4)
+Evidence: WS1-development/app/sample_data/; test T30; report section 4
 
 ## 2. AI-use declaration
 

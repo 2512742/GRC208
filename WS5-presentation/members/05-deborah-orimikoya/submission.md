@@ -12,21 +12,11 @@ Shared items (the same for everyone) are listed in `docs/submission-guide.md`. T
 
 Paste into the E-Campus rich-text field. Describe your tasks, decisions and contribution. It must match your row in report section 6.2 and in `docs/contributions.md`.
 
-*Guide drafted by Ocen (26 Nov 2026) so everyone knows what is expected. Keep only what is true for you, replace every [bracket] with your real work and its evidence, delete the rest, then rewrite it in your own words. Evidence means something anyone can check: a GitHub commit or file, a test ID (T01 to T32), a report section, or a screenshot ID (E01 to E22, D1, D2).*
+*Draft written by Ocen in the style of our earlier labs. Change anything that is not true for you, add what is missing, keep it short, then paste the paragraph (and the evidence line) into the "Additional information / your contribution" box.*
 
-**Tasks I was responsible for:**
-- Abstract; slides support; organising the defence rehearsal (WS5)
+I was a member of WS5 Presentation, responsible for the abstract, support with the slides and the defence rehearsal. I finalised the abstract (abstract.md) so that it states the problem, the solution and the results in under 300 words and matches the report. [Write which slides you helped with.] I organised our defence rehearsal on [date]. One decision I made was [describe one]. For peer verification, I checked the abstract's figures (32 planned tests, 480 automated tests) against the report.
 
-**Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- [Finalised the abstract in `WS5-presentation/abstract.md`; date]
-- [Slides you helped with]
-- [Rehearsal organised; date]
-
-**Decisions I made or influenced, and why:**
-- [A change you made to the abstract, and why]
-
-**What I can explain at the defence:**
-- The abstract: problem, solution, results
+Evidence: WS5-presentation/abstract.md
 
 ## 2. AI-use declaration
 

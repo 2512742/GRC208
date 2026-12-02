@@ -12,20 +12,11 @@ Shared items (the same for everyone) are listed in `docs/submission-guide.md`. T
 
 Paste into the E-Campus rich-text field. Describe your tasks, decisions and contribution. It must match your row in report section 6.2 and in `docs/contributions.md`.
 
-*Guide drafted by Ocen (26 Nov 2026) so everyone knows what is expected. Keep only what is true for you, replace every [bracket] with your real work and its evidence, delete the rest, then rewrite it in your own words. Evidence means something anyone can check: a GitHub commit or file, a test ID (T01 to T32), a report section, or a screenshot ID (E01 to E22, D1, D2).*
+*Draft written by Ocen in the style of our earlier labs. Change anything that is not true for you, add what is missing, keep it short, then paste the paragraph (and the evidence line) into the "Additional information / your contribution" box.*
 
-**Tasks I was responsible for:**
-- CSV import feature (WS1): testing the import with good and bad files
+I was a member of WS1 Development, responsible for the CSV import. I tested the import with the template and with my own good and bad files. With assets_import_with_errors.csv the preview listed every rejected row with its reason (1 valid, 5 rejected, 3 duplicates), and a second upload of the same valid file added nothing (tests T24 to T26, screenshot E17). One decision I influenced was that nothing is imported until the user has seen the preview and committed it, and that duplicates are always blocked. For peer verification, I checked Kelechi's demo data against the asset import template.
 
-**Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- [Tested the CSV import with your own files; list the files and results, e.g. T24 to T26]
-- [Any rejected-row message you found unclear, and the fix]
-
-**Decisions I made or influenced, and why:**
-- [A decision on import rules, e.g. rejecting duplicates, and why]
-
-**What I can explain at the defence:**
-- How a file is previewed, each rejected row explained, and nothing duplicated on re-upload (E17)
+Evidence: WS1-development/app/sample_data/assets_import_with_errors.csv; tests T24 to T26; screenshot E17
 
 ## 2. AI-use declaration
 

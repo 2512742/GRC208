@@ -12,21 +12,11 @@ Shared items (the same for everyone) are listed in `docs/submission-guide.md`. T
 
 Paste into the E-Campus rich-text field. Describe your tasks, decisions and contribution. It must match your row in report section 6.2 and in `docs/contributions.md`.
 
-*Guide drafted by Ocen (26 Nov 2026) so everyone knows what is expected. Keep only what is true for you, replace every [bracket] with your real work and its evidence, delete the rest, then rewrite it in your own words. Evidence means something anyone can check: a GitHub commit or file, a test ID (T01 to T32), a report section, or a screenshot ID (E01 to E22, D1, D2).*
+*Draft written by Ocen in the style of our earlier labs. Change anything that is not true for you, add what is missing, keep it short, then paste the paragraph (and the evidence line) into the "Additional information / your contribution" box.*
 
-**Tasks I was responsible for:**
-- WS5 lead: demo video and defence preparation
+I was the WS5 Presentation lead, responsible for the demonstration video and the defence preparation. I coordinated the recording of the video from demo-video-script.md, with each speaker showing one part of the required demonstration on the live site, and recorded its link in demo-video-link.md. [Write the date, length and host.] I prepared the likely examiner questions and answers in defence-notes.md. One decision I made was [describe one, for example the order of the demonstration]. For peer verification, I checked that Daniella's slides match the video script.
 
-**Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- [Recorded the video from `WS5-presentation/video/demo-video-script.md`; link and date]
-- [Prepared the defence questions in `WS5-presentation/defence-notes.md`]
-
-**Decisions I made or influenced, and why:**
-- [A choice in how the demonstration was shown, and why]
-
-**What I can explain at the defence:**
-- The live demonstration
-- Likely examiner questions and the agreed answers
+Evidence: WS5-presentation/video/ (script and link); WS5-presentation/defence-notes.md
 
 ## 2. AI-use declaration
 

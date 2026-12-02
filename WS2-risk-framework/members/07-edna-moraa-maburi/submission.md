@@ -12,20 +12,11 @@ Shared items (the same for everyone) are listed in `docs/submission-guide.md`. T
 
 Paste into the E-Campus rich-text field. Describe your tasks, decisions and contribution. It must match your row in report section 6.2 and in `docs/contributions.md`.
 
-*Guide drafted by Ocen (26 Nov 2026) so everyone knows what is expected. Keep only what is true for you, replace every [bracket] with your real work and its evidence, delete the rest, then rewrite it in your own words. Evidence means something anyone can check: a GitHub commit or file, a test ID (T01 to T32), a report section, or a screenshot ID (E01 to E22, D1, D2).*
+*Draft written by Ocen in the style of our earlier labs. Change anything that is not true for you, add what is missing, keep it short, then paste the paragraph (and the evidence line) into the "Additional information / your contribution" box.*
 
-**Tasks I was responsible for:**
-- Risk identification and analysis (WS2): wording of the 22 demo risks
+I was a member of WS2 Risk framework, responsible for risk identification and analysis. I reviewed the wording of the 22 demo risks in alajo_risks.csv so that each one states a threat, a vulnerability and a business impact for The Alajo. [Name two or three risks you reworded and why.] One decision I influenced was to describe each risk in business terms, such as loss of customer funds or a CBN reporting breach, so managers can understand it. For peer verification, I checked Maria's regulatory mapping for the risks I reviewed.
 
-**Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- [Reviewed the 22 risks in `WS1-development/app/sample_data/alajo_risks.csv`; list the risks you reworded or checked]
-
-**Decisions I made or influenced, and why:**
-- [A change you made to how a risk is described (threat, vulnerability, business impact), and why]
-
-**What I can explain at the defence:**
-- How a risk is written as threat, vulnerability and business impact
-- Two or three of The Alajo's top risks and their scores
+Evidence: WS1-development/app/sample_data/alajo_risks.csv; the risk register in the app (E04)
 
 ## 2. AI-use declaration
 

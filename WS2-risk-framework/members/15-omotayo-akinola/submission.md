@@ -12,24 +12,11 @@ Shared items (the same for everyone) are listed in `docs/submission-guide.md`. T
 
 Paste into the E-Campus rich-text field. Describe your tasks, decisions and contribution. It must match your row in report section 6.2 and in `docs/contributions.md`.
 
-*Guide drafted by Ocen (26 Nov 2026) so everyone knows what is expected. Keep only what is true for you, replace every [bracket] with your real work and its evidence, delete the rest, then rewrite it in your own words. Evidence means something anyone can check: a GitHub commit or file, a test ID (T01 to T32), a report section, or a screenshot ID (E01 to E22, D1, D2).*
+*Draft written by Ocen in the style of our earlier labs. Change anything that is not true for you, add what is missing, keep it short, then paste the paragraph (and the evidence line) into the "Additional information / your contribution" box.*
 
-**Tasks I was responsible for:**
-- Main group coordinator: schedules and chairs meetings, keeps the task list
-- WS2 lead: risk management framework
+I was the main group coordinator and the WS2 Risk framework lead. I scheduled and chaired our meetings and kept the task list. In WS2 I wrote The Alajo's organisation profile, risk appetite statement and governance roles (org_profile_appetite_governance.md), and the naira impact ranges and scale descriptions for report section 2.6 (impact_scale_2_6.md). On 25 November I reviewed the app against the brief and found gaps: inherent and residual risk were not shown side by side, the scoring method was not visible, and reassessments were not linked to the completed actions. The development team added all three (screenshots E10, E21, E22). One decision I made was to require inherent and residual risk to be shown together on every risk. For peer verification, I checked Adeola's scales against my appetite statement.
 
-**Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- [Meetings you chaired, with dates]
-- Gap review of 25 Nov (inherent and residual risk, methodology, reassessment workflow) that led to the app changes in PLAN.md section 9.2
-- [Contribution record kept in `docs/contributions.md`]
-
-**Decisions I made or influenced, and why:**
-- Required inherent and residual risk to be shown side by side, and reassessments linked to completed actions
-- [Other decisions, e.g. D-1 to D-3]
-
-**What I can explain at the defence:**
-- The risk management framework (NIST SP 800-39: frame, assess, respond, monitor)
-- How the group was organised and coordinated
+Evidence: WS2-risk-framework/members/15-omotayo-akinola/ (two files); report section 2.6; PLAN.md section 9
 
 ## 2. AI-use declaration
 

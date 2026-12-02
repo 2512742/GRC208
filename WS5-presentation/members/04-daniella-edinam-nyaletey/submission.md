@@ -12,20 +12,11 @@ Shared items (the same for everyone) are listed in `docs/submission-guide.md`. T
 
 Paste into the E-Campus rich-text field. Describe your tasks, decisions and contribution. It must match your row in report section 6.2 and in `docs/contributions.md`.
 
-*Guide drafted by Ocen (26 Nov 2026) so everyone knows what is expected. Keep only what is true for you, replace every [bracket] with your real work and its evidence, delete the rest, then rewrite it in your own words. Evidence means something anyone can check: a GitHub commit or file, a test ID (T01 to T32), a report section, or a screenshot ID (E01 to E22, D1, D2).*
+*Draft written by Ocen in the style of our earlier labs. Change anything that is not true for you, add what is missing, keep it short, then paste the paragraph (and the evidence line) into the "Additional information / your contribution" box.*
 
-**Tasks I was responsible for:**
-- Slides (WS5)
+I was a member of WS5 Presentation, responsible for the slides. I finished the 12 slides (GRC208_Group1_Slides.pptx), kept them plain and consistent with the report, and checked that every screenshot on them is labelled with its evidence ID (D1, E02, E11, E17). [Write what you changed.] One decision I made was [describe one, for example what to cut so each slide carries one message]. For peer verification, I checked that the slides match Farida's video script.
 
-**Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- [Finished the slides in `WS5-presentation/slides/`; list the slides you changed]
-- [Slides PDF exported; date]
-
-**Decisions I made or influenced, and why:**
-- [A design or content choice for the slides, and why]
-
-**What I can explain at the defence:**
-- Presenting the slides; what each screenshot shows (E02, E11, E17, D1)
+Evidence: WS5-presentation/slides/GRC208_Group1_Slides.pptx
 
 ## 2. AI-use declaration
 

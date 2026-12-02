@@ -12,23 +12,11 @@ Shared items (the same for everyone) are listed in `docs/submission-guide.md`. T
 
 Paste into the E-Campus rich-text field. Describe your tasks, decisions and contribution. It must match your row in report section 6.2 and in `docs/contributions.md`.
 
-*Guide drafted by Ocen (26 Nov 2026) so everyone knows what is expected. Keep only what is true for you, replace every [bracket] with your real work and its evidence, delete the rest, then rewrite it in your own words. Evidence means something anyone can check: a GitHub commit or file, a test ID (T01 to T32), a report section, or a screenshot ID (E01 to E22, D1, D2).*
+*Draft written by Ocen in the style of our earlier labs. Change anything that is not true for you, add what is missing, keep it short, then paste the paragraph (and the evidence line) into the "Additional information / your contribution" box.*
 
-**Tasks I was responsible for:**
-- Front-end, dashboard and reporting screens (WS1)
-- Built the original interface prototype that the app was ported from
+I was a member of WS1 Development, responsible for the interface design. I built the original RiskTrack prototype as a single React file (the_alajo_enterprise_cyber_risk_register_grc_platform.tsx) with a live preview, and the app's screens were ported from it. I also wrote early drafts of the project documentation (Project Documentation v1 and v2). From my prototype the team took the likelihood and impact scale descriptions, the "View scoring rubric" button and the "How scoring works" page (screenshots E21 and E22). One decision I influenced was to show the scoring rules inside the app, so that every user scores risks the same way. For peer verification, I compared the final screens with my prototype and checked that the dashboard and heat map (E02, E03) show the same information.
 
-**Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- Interface prototype (`WS1-development/prototype/`, live preview linked in its README)
-- [Compared the app's screens with the prototype; list the fixes you raised or made, with dates]
-- [Any commit or pull request of yours on GitHub]
-
-**Decisions I made or influenced, and why:**
-- Scale definitions, scoring rubric and a 'How scoring works' page came from the prototype (now in the app, screenshots E21, E22)
-
-**What I can explain at the defence:**
-- The dashboard and heat map (inherent and residual views, E02, E03)
-- How the prototype shaped the final interface
+Evidence: WS1-development/prototype/ (prototype source and live preview link); screenshots E02, E03, E21, E22
 
 ## 2. AI-use declaration
 

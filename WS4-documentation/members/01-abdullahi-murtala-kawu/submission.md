@@ -12,21 +12,11 @@ Shared items (the same for everyone) are listed in `docs/submission-guide.md`. T
 
 Paste into the E-Campus rich-text field. Describe your tasks, decisions and contribution. It must match your row in report section 6.2 and in `docs/contributions.md`.
 
-*Guide drafted by Ocen (26 Nov 2026) so everyone knows what is expected. Keep only what is true for you, replace every [bracket] with your real work and its evidence, delete the rest, then rewrite it in your own words. Evidence means something anyone can check: a GitHub commit or file, a test ID (T01 to T32), a report section, or a screenshot ID (E01 to E22, D1, D2).*
+*Draft written by Ocen in the style of our earlier labs. Change anything that is not true for you, add what is missing, keep it short, then paste the paragraph (and the evidence line) into the "Additional information / your contribution" box.*
 
-**Tasks I was responsible for:**
-- Report sections 4 and 5; checking every reference link (WS4)
+I was a member of WS4 Documentation, responsible for report sections 4 and 5 and the references. I edited section 4 (testing and results, corrections made and limitations) and section 5 (installation and use), and checked every reference link in section 5.3 in APA style. [Write what you changed.] One decision I made was [describe one, for example how the test results are presented]. For peer verification, I checked Gilbert's sections 2 and 3 against the screenshots they cite.
 
-**Work I personally completed (with evidence: commit, file, test ID, report section, screenshot ID):**
-- [Edited report section 4 (testing) and section 5 (installation and use)]
-- [Checked each reference link in 5.3; date]
-
-**Decisions I made or influenced, and why:**
-- [A wording or structure choice you made in sections 4 or 5, and why]
-
-**What I can explain at the defence:**
-- The test results and limitations (report 4.1 to 4.3)
-- How to install and run the app (report 5)
+Evidence: WS4-documentation/report/ (sections 4, 5 and 5.3)
 
 ## 2. AI-use declaration
 
