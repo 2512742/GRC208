@@ -1,6 +1,5 @@
 Anita Ojimba (2025/GRC/10120) · WS3 QA and testing
 
-Paste section 1 into the E-Campus "Additional information / your contribution" box and section 2 into the AI-use declaration. Edit both so every sentence is true for you.
 
 1. Additional information / your contribution
 
