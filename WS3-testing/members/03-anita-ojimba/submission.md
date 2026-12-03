@@ -1,4 +1,4 @@
-# Anita Ojimba (2025/GRC/10120) · WS3 QA and testing
+Anita Ojimba (2025/GRC/10120) · WS3 QA and testing
 
 Paste section 1 into the E-Campus "Additional information / your contribution" box and section 2 into the AI-use declaration. Edit both so every sentence is true for you.
 
@@ -84,6 +84,6 @@ Role: WS3 Testing Team Member
 Evidence: WS3-testing/test-record.md (my rows); WS3-testing/manual-evidence/ (my screenshots)
 
 
-## 2. AI-use declaration
+2. AI-use declaration
 
-[Keep one] I did not use an AI tool for my part of this work. / I used [tool] to [what for]; I checked the result by [how].
+I did not use an AI tool for my part of this work. 
