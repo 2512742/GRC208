@@ -17,7 +17,7 @@ const CONTROLS: [string, string][] = [
   ],
   [
     "Deadlines and expiry",
-    "Remediation deadlines, review dates and acceptance expiry are worked out from the band and checked every day in Lagos time.",
+    "Scores of 10 or more carry a remediation deadline. Scores under 10 are reviewed on the band's cycle. Acceptance expiry is checked every day in Lagos time.",
   ],
 ];
 
@@ -63,7 +63,10 @@ export default function MethodologyPage() {
           <dl className="flex flex-col gap-3 text-sm">
             <div>
               <dt className="font-semibold">Inherent risk</dt>
-              <dd className="text-muted">The first assessment, before treatment. It is kept unchanged for comparison.</dd>
+              <dd className="text-muted">
+                The first assessment, with the controls that exist on that day. It is not a score for a world with no
+                controls. It is kept unchanged for comparison.
+              </dd>
             </div>
             <div>
               <dt className="font-semibold">Target risk</dt>

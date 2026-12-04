@@ -309,6 +309,23 @@ def audit_csv(
 SETTING_FIELDS = tuple(SettingsOut.model_fields.keys() - {"updated_at", "updated_by"})
 
 
+def _appetite_statement(threshold: int) -> str:
+    """One appetite sentence. The 1×5 / 2×5 example is true only while the line is 10."""
+    text = (
+        "The Alajo has a low appetite for loss of customer funds, exposure of customer data "
+        f"and regulatory breach. Any score of {threshold} or more is above appetite and must "
+        "be treated or formally accepted by the CISO or CRO, with a justification and an expiry "
+        f"date. A score under {threshold} is monitored by the owner on the review cycle and is "
+        "not sent for formal acceptance."
+    )
+    if threshold == 10:
+        text += (
+            " Appetite is judged on the score, not on impact alone: likelihood 1 × impact 5 = 5 "
+            "is inside the line, and likelihood 2 × impact 5 = 10 is above it."
+        )
+    return text
+
+
 def _settings_out(db: Session) -> SettingsOut:
     row = governance.app_setting(db)
     by = db.get(User, row.updated_by_id) if row.updated_by_id else None
@@ -329,14 +346,15 @@ def methodology(
     likelihood, impact = governance.level_definitions(row)
     ranges = {Band.LOW: (1, 4), Band.MEDIUM: (5, 9), Band.HIGH: (10, 14), Band.CRITICAL: (15, 25)}
     return Methodology(
-        formula="Risk score = likelihood × impact (each 1 to 5), giving 1 to 25.",
-        appetite_threshold=policy.appetite_threshold,
-        appetite_statement=(
-            "The Alajo has a low appetite for loss of customer funds, exposure of customer data "
-            f"and regulatory breach. Any score of {policy.appetite_threshold} or more is above "
-            "appetite and must be treated or formally accepted; lower scores may be managed by "
-            "the risk owner."
+        formula=(
+            "Risk score = likelihood × impact (each 1 to 5), giving 1 to 25. Likelihood is how "
+            "often the event is expected with today's controls, not how sure you are the weakness "
+            "exists. Impact is the highest level reached on money, customers harmed, downtime or "
+            "regulatory effect. Only products of 1 to 5 occur, so scores such as 7, 11, 13 and 14 "
+            "cannot appear. High is therefore 10 and 12; Critical is 15, 16, 20 and 25."
         ),
+        appetite_threshold=policy.appetite_threshold,
+        appetite_statement=_appetite_statement(policy.appetite_threshold),
         likelihood=[
             ScaleLevel(level=i, label=LIKELIHOOD_LABELS[i], definition=likelihood[i - 1])
             for i in range(1, 6)
@@ -351,8 +369,11 @@ def methodology(
                 label=BAND_LABELS[band],
                 min_score=low,
                 max_score=high,
-                above_appetite=low >= policy.appetite_threshold,
-                remediation_days=policy.sla_days(band),
+                above_appetite=(above := low >= policy.appetite_threshold),
+                # Mandatory treatment clock only for bands that sit on or above the line.
+                # Medium keeps a suggested action duration in settings; it is not shown here
+                # as a remediation deadline while the whole band is inside appetite.
+                remediation_days=policy.sla_days(band) if above else None,
                 review_days=policy.review_days(band),
             )
             for band, (low, high) in sorted(ranges.items(), key=lambda kv: -kv[1][0])

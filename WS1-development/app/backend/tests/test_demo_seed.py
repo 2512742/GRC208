@@ -13,29 +13,30 @@ from app.services.demo_seed import SAMPLE_DIR, SeedError, read_rows, seed_demo
 from tests.conftest import DEMO_PASSWORD
 
 # PLAN.md §4.2 starter register: code -> (likelihood, impact, owner username)
+# docs/methodology.md and alajo_risks.csv. Initial scores only; R-013's residual is asserted below.
 EXPECTED = {
-    "R-001": (4, 5, "emmanuel"),
-    "R-002": (4, 5, "emmanuel"),
-    "R-003": (3, 5, "gilbert"),
+    "R-001": (3, 5, "emmanuel"),
+    "R-002": (3, 5, "emmanuel"),
+    "R-003": (4, 5, "gilbert"),
     "R-004": (3, 5, "anita"),
-    "R-005": (4, 4, "emmanuel"),
-    "R-006": (3, 4, "anita"),
+    "R-005": (3, 4, "emmanuel"),
+    "R-006": (4, 4, "anita"),
     "R-007": (4, 4, "gilbert"),
     "R-008": (2, 5, "emmanuel"),
-    "R-009": (3, 4, "anita"),
-    "R-010": (3, 3, "gilbert"),
+    "R-009": (2, 4, "anita"),
+    "R-010": (2, 5, "gilbert"),
     "R-011": (2, 4, "anita"),
-    "R-012": (4, 4, "gilbert"),
-    "R-013": (3, 4, "gilbert"),
+    "R-012": (3, 4, "gilbert"),
+    "R-013": (4, 3, "gilbert"),
     "R-014": (3, 4, "anita"),
     "R-015": (2, 5, "adeola"),
     "R-016": (3, 5, "emmanuel"),
     "R-017": (3, 3, "emmanuel"),
     "R-018": (3, 3, "gilbert"),
     "R-019": (2, 4, "gilbert"),
-    "R-020": (4, 3, "gilbert"),
-    "R-021": (2, 4, "emmanuel"),
-    "R-022": (2, 3, "anita"),
+    "R-020": (5, 4, "gilbert"),
+    "R-021": (2, 3, "emmanuel"),
+    "R-022": (2, 4, "anita"),
 }
 
 
@@ -150,14 +151,14 @@ def test_t30_part2_every_required_demo_state_present(seeded: Session) -> None:
             .where(RiskAssessment.risk_id == risks["R-002"].id)
             .order_by(col(RiskAssessment.id).desc())
         ).first()
-        == 20
+        == 15
     )
     r013 = db.exec(
         select(RiskAssessment.score)
         .where(RiskAssessment.risk_id == risks["R-013"].id)
         .order_by(col(RiskAssessment.id))
     ).all()
-    assert list(r013) == [12, 4]
+    assert list(r013) == [12, 3]
     assert risks["R-010"].status == "accepted"
     completed = [a for a in actions if a.status == "completed"]
     assert {a.action_code for a in completed} == {"T-002", "T-011"}

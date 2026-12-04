@@ -61,7 +61,7 @@ def test_t17_dashboard_matches_the_database(seeded_api: TestClient, seeded: Sess
         if acceptance_is_expired(a.status, a.expiry_date, today)
     ]
     assert data["totals"]["expired_acceptances"] == len(expired) == 1
-    assert data["totals"]["pending_acceptances"] == 2
+    assert data["totals"]["pending_acceptances"] == 1
     assert data["totals"]["awaiting_reassessment"] == 1
     assert sum(data["by_band"].values()) == data["totals"]["assessed"] == 22
     assert data["upcoming_reviews"] and all(r["review_due_soon"] for r in data["upcoming_reviews"])
@@ -80,7 +80,7 @@ def test_original_vs_current_heat_map_differs_after_reassessment(seeded_api: Tes
     data = seeded_api.get("/api/dashboard").json()
     current = {(c["likelihood"], c["impact"]): c["risk_codes"] for c in data["heat_map_current"]}
     original = {(c["likelihood"], c["impact"]): c["risk_codes"] for c in data["heat_map_original"]}
-    assert "R-013" in current[(1, 4)] and "R-013" in original[(3, 4)]
+    assert "R-013" in current[(1, 3)] and "R-013" in original[(4, 3)]
 
 
 def test_dashboard_filters(seeded_api: TestClient) -> None:

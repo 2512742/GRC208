@@ -10,7 +10,7 @@ Maintained by the coordinators, Omotayo Akinola and Ocen Richard (WS6). One row 
 | 4 | Daniella Edinam Nyaletey / 2025/GCR/12679 | WS5 Presentation: Slides | | |
 | 5 | Deborah Orimikoya / 2025/GRC/10963 | WS5 Presentation: abstract, slides support, defence rehearsal | | |
 | 6 | Ebere Emilia Ikechukwu / 2025/GCR/12707 | WS3 QA and testing: QA lead, test catalogue and results | | |
-| 7 | Edna Moraa Maburi / 2025/GCR/12688 | WS2 Risk framework: Risk identification and analysis (register sheet) | | |
+| 7 | Edna Moraa Maburi / 2025/GCR/12688 | WS2 Risk framework: scoring method, risk register, treatment plan, and regulatory mapping | Wrote the single methodology, rescored the 22 risks, aligned each decision and treatment with appetite 10, and wrote the regulatory mapping | `docs/methodology.md`, `docs/regulatory-mapping.md`, `alajo_risks.csv`, `alajo_decisions.csv`, `alajo_treatments.csv`, personal submission |
 | 8 | Emmanuel Teye Adjei / 2025/GCR/12765 | WS1 Development: Front-end, dashboard and reporting | | |
 | 9 | Ernestina Lamiorkor Tawiah / 2025/GCR/12776 | WS3 QA and testing: Security and access-control testing, evidence register | | |
 | 10 | Farida Baberin-Yor Beacher / 2025/GCR/12741 | WS5 Presentation: Demo video and defence preparation | | |
