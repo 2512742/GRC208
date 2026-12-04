@@ -5,8 +5,6 @@ Lead: Omotayo Akinola · Members: Adeola Bamigboye, Edna Moraa Maburi, Maria Nal
 | Item | Owner |
 |---|---|
 | Organisation profile, appetite statement, governance roles | Omotayo Akinola |
-| Scoring methodology: scales, ₦ impact ranges, bands, deadlines | Adeola Bamigboye |
-| Risk register sheet (wording of the demo risks) | Edna Moraa Maburi |
-| Treatment plan and regulatory and control mapping | Maria Nalima |
+| Scoring method, risk register, treatment plan, and regulatory mapping | Edna Moraa Maburi |
 
-The single scoring method is [`docs/methodology.md`](../docs/methodology.md). The obligation and control map is [`docs/regulatory-mapping.md`](../docs/regulatory-mapping.md). `planning-sources/` holds the group's earlier planning documents. The demo data the app loads is in `../WS1-development/app/sample_data/`.
+The scoring method is [`docs/methodology.md`](../docs/methodology.md). The obligation map is [`docs/regulatory-mapping.md`](../docs/regulatory-mapping.md). The register and the treatment sheet are in `../WS1-development/app/sample_data/`. Omotayo Akinola reviews the appetite sentence. `planning-sources/` holds the group's earlier planning documents.
