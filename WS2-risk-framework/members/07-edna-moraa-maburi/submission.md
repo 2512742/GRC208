@@ -4,7 +4,7 @@ Paste section 1 into the E-Campus "Additional information / your contribution" b
 
 ## 1. Additional information / your contribution
 
-I was a member of WS2 Risk framework, responsible for risk identification and analysis. Adeola Bamigboye and Maria Nalima were not active, so I also closed their unfinished WS2 deliverables: one scoring method, and the treatment and regulatory mapping.
+I was a member of WS2 Risk framework. I prepared the scoring method, the risk register, the treatment plan, and the regulatory mapping.
 
 I wrote docs/methodology.md so the group has one scale. Likelihood is how often the event is expected with today's controls. Impact uses the naira ranges against ₦3 billion of capital, and the highest of money, customers harmed, downtime, or regulatory effect wins. Appetite stays at 10. Scores under 10 are monitored and are not sent for acceptance. Likelihood 1 times impact 5 is inside the line. Likelihood 2 times impact 5 is above it. Mandatory remediation applies only from 10 upward.
 

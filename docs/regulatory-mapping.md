@@ -1,6 +1,6 @@
 # Regulatory and control mapping
 
-The codes on each risk are the references in the application catalogue (`WS1-development/app/backend/app/reference/catalogue.py`). This page says what each code means and which demo risks use it. Treatment actions cite a NIST CSF 2.0 function and an ISO/IEC 27001:2022 control, sometimes with a CIS control.
+The codes on each risk are the references in the application catalogue (`WS1-development/app/backend/app/reference/catalogue.py`). This page says what each code means and which demo risks use it. Every treatment action cites a NIST CSF 2.0 category and an ISO/IEC 27001:2022 control. Some also cite a CIS control.
 
 ## Obligations
 
