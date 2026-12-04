@@ -8,4 +8,4 @@ Evidence: WS2-risk-framework/members/15-omotayo-akinola/ (two files); report sec
 
 ## 2. AI-use declaration
 
-[Keep one] I did not use an AI tool for my part of this work. / I used [tool] to [what for]; I checked the result by [how].
+
