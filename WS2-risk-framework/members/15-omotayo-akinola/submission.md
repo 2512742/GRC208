@@ -10,4 +10,12 @@ Decisions I made: I set financial impact levels as a share of The Alajo's capita
 
 Evidence: docs/org-profile.md; docs/appetite-and-governance.md; WS2-risk-framework/members/15-omotayo-akinola/impact_scale_2_6.md; docs/team-roles.md (coordination and meeting schedule); docs/contributions.md.
 
+## 2. AI-use declaration
+
+I used an AI tool while preparing this work.
+
+Tool used: Claude (Anthropic, Sonnet 5.5.)
+
+How I used it: I used Claude to understand how the RiskTrack application scores and governs risks, to prepare for the defence, and to help draft my written sections: the organisation profile, the appetite, capacity and tolerance statement, the governance roles, approval rules and reporting section, and the naira impact scale. I also used it to check regulatory references against public sources and to compare the scoring methodology in pull request 5 with the live application. I checked every figure and statement against the organisation profile, the live RiskTrack pages (scoring page, register, treatment actions, audit log) and the project files, and I corrected output that did not match them. 
+
 
