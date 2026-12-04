@@ -16,4 +16,5 @@ T-014,R-019,Add breach liability and notification clauses to the vendor contract
 T-015,R-020,Register sender IDs and enforce DMARC reject on the email domain,gilbert,20,in_progress,300000,PR.DS;CIS-09,
 T-016,R-011,Mask PII columns in the reporting replica,anita,90,not_started,600000,PR.DS;A.8.11,
 T-017,R-018,Device fingerprinting and stronger liveness checks at onboarding,gilbert,80,not_started,1400000,PR.AA;A.5.15,
-T-018,R-021,Make scheduled debit jobs idempotent,emmanuel,100,not_started,500000,PR.PS;A.8.28,
+T-018,R-021,Require a second approval and make debit jobs idempotent,emmanuel,100,not_started,500000,PR.PS;A.8.28,
+T-019,R-022,Add an integrity check and an alert on the portfolio sync,anita,90,not_started,400000,DE.AE;A.8.16,

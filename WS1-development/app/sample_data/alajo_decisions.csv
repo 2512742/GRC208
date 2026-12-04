@@ -1,23 +1,23 @@
 risk_code,strategy,justification,target_likelihood,target_impact
-R-001,reduce,Engineering fix is affordable and removes a direct path to fund loss.,1,5
-R-002,reduce,Signature checks and settlement re-query close the forgery path.,1,5
-R-003,reduce,Block public access and encrypt; exposure of identity data is unacceptable.,1,5
-R-004,reduce,Short-lived vaulted credentials and mTLS limit any leaked token.,1,5
-R-005,reduce,Object-level authorisation is a standard fix for BOLA.,1,4
-R-006,reduce,Circuit breaker stops automated orders on abnormal prices.,2,3
-R-007,reduce,Remove manual overrides and add a cooling-off period after device changes.,2,4
-R-008,avoid,Stop handling card data in our pages by moving to hosted payment fields.,,
-R-009,reduce,Maker-checker dual control on portfolio changes and exports.,1,4
-R-010,accept,Second SMS aggregator costs more than the expected loss this year.,,
-R-011,reduce,Mask PII columns in the BI replica.,1,4
-R-012,reduce,Velocity rules and AML screening; crime insurance covers residual losses.,2,4
-R-013,reduce,Rate limiting and bot protection on the KYC endpoints.,1,4
-R-014,accept,T+1 reconciliation is acceptable to the business while the vendor improves.,,
-R-015,accept,Few people hold access and logging is in place; PAM rollout is planned for next year.,,
-R-016,reduce,Immutable offline backups and tested restores.,2,5
-R-017,transfer,A DDoS protection service absorbs attacks under contract.,2,3
-R-018,reduce,Stronger liveness checks and device fingerprinting at onboarding.,2,3
-R-019,transfer,Contract clauses and cyber insurance transfer the financial exposure.,2,4
-R-020,reduce,Register sender IDs and enforce DMARC to block impersonation.,2,3
-R-021,reduce,Make scheduled debit jobs idempotent.,1,4
-R-022,accept,Low impact: data self-corrects at the next successful sync.,,
+R-001,reduce,Row locking removes the race. A successful double-spend would still be a severe loss of customer funds so only likelihood falls. The target 1 x 5 = 5 is inside appetite.,1,5
+R-002,reduce,Signature checks and a settlement re-query close the forgery path. Impact stays severe if a forged credit ever landed. Target 1 x 5 = 5. The current score stays 15 until an analyst reassesses.,1,5
+R-003,reduce,Closing public access and encrypting the bucket is required. A leak of identity images would still be severe so the target cuts likelihood only. Target 1 x 5 = 5.,1,5
+R-004,reduce,Short-lived vaulted credentials and mutual TLS limit a leaked token. A redemption would still be severe. Target 1 x 5 = 5.,1,5
+R-005,reduce,Object-level authorisation stops a customer reading another person's goal. A success would still expose balances so impact stays major. Target 1 x 4 = 4.,1,4
+R-006,reduce,A price circuit breaker stops automated orders on a bad feed and caps the loss so impact falls as well as likelihood. Target 2 x 3 = 6.,2,3
+R-007,reduce,Removing manual second-factor resets and adding a cooling-off period makes takeover unlikely. A success would still drain a high-value wallet so impact stays major. Target 2 x 4 = 8.,2,4
+R-008,avoid,Stop handling card data by moving to hosted payment fields. After that The Alajo no longer stores card numbers so impact falls. Target 1 x 2 = 2.,1,2
+R-009,reduce,"Score 8 is inside appetite. The owner is still adding maker-checker because three super-admins are a standing weakness. Target 1 x 4 = 4. No acceptance is required.",1,4
+R-010,accept,Score 10 is above appetite. An authenticator-app rollout is planned for next year. Until then the CISO accepts an unlikely interception because a second aggregator does not stop SIM swap. The acceptance has an expiry and does not lower the score.,,
+R-011,reduce,Masking the replica changes the consequence: a query no longer returns raw identity numbers so impact falls. Target 1 x 2 = 2. Score 8 needs no acceptance.,1,2
+R-012,reduce,Velocity rules and AML screening make a structuring case unlikely. A case that still lands would draw a CBN inquiry so impact stays major. Target 2 x 4 = 8. This decision is reduce only.,2,4
+R-013,reduce,Rate limiting and bot protection on the KYC endpoints. The reassessment already on file cut likelihood from 4 to 1 and left impact at moderate. Target 1 x 3 = 3.,1,3
+R-014,accept,Score 12 is above appetite. The business accepted T+1 reconciliation for a limited period while a queue was funded. That acceptance has expired and the queue is not live so the score of 12 is back with management.,,
+R-015,accept,Score 10 is above appetite. Database access is limited to named administrators and a privileged-access rollout is budgeted for next year. The CISO owns this risk so only the CRO can decide. Acceptance would not lower the score.,,
+R-016,reduce,Immutable offline backups and a tested restore cut an outage from more than 72 hours to under 72 hours so impact falls from severe to major and likelihood falls to unlikely. Target 2 x 4 = 8 which is inside appetite. No leftover acceptance is required.,2,4
+R-017,reduce,A scrubbing service is a control: it makes a long outage unlikely and cuts a successful one to under an hour. Target 2 x 2 = 4. This is reduce not transfer.,2,2
+R-018,reduce,Stronger liveness checks and a device fingerprint make synthetic sign-ups unlikely. A mule account that still appears is a moderate onboarding event. Target 2 x 3 = 6.,2,3
+R-019,transfer,The contract and cyber insurance cap the money The Alajo pays after a vendor breach so impact falls from major to moderate. They do not make the vendor breach rarer so likelihood stays at 2. Target 2 x 3 = 6.,2,3
+R-020,reduce,Registering sender identifiers and enforcing DMARC makes a convincing spoof unlikely. A customer who is still tricked can lose funds so impact stays major. Target 2 x 4 = 8.,2,4
+R-021,reduce,"Score 6 is inside appetite. A second approval on job changes and idempotent debits make an unauthorised change rare. A success would still cause refunds so impact stays moderate. Target 1 x 3 = 3.",1,3
+R-022,reduce,Score 8 is inside appetite so it is not sent for acceptance. An integrity check and an alert make a tampered sync rare. False holdings would still be a major reporting event so impact stays at 4. Target 1 x 4 = 4.,1,4
