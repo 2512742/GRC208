@@ -55,9 +55,7 @@ def test_t04_boundary_nine_within_ten_above() -> None:
     assert (nine.score, nine.above_appetite, nine.band) == (9, False, Band.MEDIUM)
     assert (ten.score, ten.above_appetite, ten.band) == (10, True, Band.HIGH)
     assert "Within appetite (threshold 10)" in nine.explanation
-    assert "Remediation due" not in nine.explanation
     assert "Above appetite (threshold 10)" in ten.explanation
-    assert ten.explanation.endswith("Remediation due within 90 days.")
 
 
 def test_low_band_has_no_remediation_deadline_in_explanation() -> None:

@@ -4,9 +4,7 @@ This file has two parts.
 
 **Current method.** Sections 1 to 5 are the method on the live app at https://thealajo.tinex.tech: the 12-month likelihood bands, the impact words on the How scoring works page, Medium treated within 180 days, and the 22 seeded risks with the scores and titles the app shows.
 
-**Version 2.** The rescored method is kept at the end, under "Version 2: proposed improvements", so that work stays on record. It is not the submission baseline.
-
-The sample CSV files in the repository still carry the Version 2 scores. They are to be brought into line with the live app. Until that update, sections 1 to 5 describe the app, not those files.
+**Version 2.** The rescored method is kept at the end, under "Version 2: proposed improvements", so that work stays on record. It is not loaded by the app. The sample files match sections 1 to 5, so a reseed leaves the live register as it is.
 
 Capital figures for The Alajo, used in Version 2, are ₦3 billion of capital reserves, ₦85 billion of customer funds, and 650,000 registered customers.
 

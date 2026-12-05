@@ -226,40 +226,36 @@ The current score of a risk is its **latest assessment**; the original is the ea
 
 ### 2.4 Scoring methodology (`docs/methodology.md`, owned by WS2; report §2)
 
-The canonical text is `docs/methodology.md`. Likelihood is event frequency with today's controls. Impact takes the highest of money (against ₦3 billion capital), customers materially harmed, downtime, and regulatory effect.
-
 **Likelihood scale**
 
 | Score | Label | Guide |
 |---|---|---|
-| 1 | Rare | Less than once in 5 years; not seen; exceptional circumstances |
-| 2 | Unlikely | Once in 2 to 5 years. A confirmed weakness is not this level by itself |
-| 3 | Possible | About once a year; some exposure, a known attempt, or one similar event |
-| 4 | Likely | Several times a year; already happening or actively targeted |
-| 5 | Almost certain | Expected monthly, or happening now |
+| 1 | Rare | Less than once in 5 years; no known exposure |
+| 2 | Unlikely | Once in 2 to 5 years; hard to exploit |
+| 3 | Possible | About once a year; some exposure or past attempts |
+| 4 | Likely | Several times a year; exposed and actively targeted |
+| 5 | Almost certain | Expected monthly or already happening; public exploit or on the CISA KEV list |
 
-**Impact scale** (highest dimension wins; capital base ₦3 billion)
+**Impact scale** (financial values in Naira; WS2 to confirm the amounts)
 
-| Score | Label | Financial | Customers harmed | Downtime or regulatory effect |
+| Score | Label | Financial | Operational | Customer data / regulatory |
 |---|---|---|---|---|
-| 1 | Negligible | Under ₦3 million | Under 100 | Under 1 hour; no notice; no fund loss |
-| 2 | Minor | ₦3 million to ₦30 million | 100 to 1,000 | 1 to 4 hours; fixed internally |
-| 3 | Moderate | ₦30 million to ₦150 million | 1,000 to 10,000 | 4 to 24 hours; reportable, one service |
-| 4 | Major | ₦150 million to ₦600 million | 10,000 to 65,000 | 24 to 72 hours; inquiry, or financial or identity data exposed |
-| 5 | Severe | Over ₦600 million | Over 65,000 | Over 72 hours; systemic failure, sanctions, or licence risk. Book-level loss of customer funds is severe |
+| 1 | Negligible | < ₦5m | < 1 hour disruption | No personal data |
+| 2 | Minor | ₦5m to ₦50m | < 1 day | Internal data, contained |
+| 3 | Moderate | ₦50m to ₦250m | 1 to 3 days for one service | Limited personal data; internal report |
+| 4 | Major | ₦250m to ₦1bn | > 3 days or several services | BVN/NIN or financial data exposed; NDPC notification likely |
+| 5 | Severe | > ₦1bn | Savings or investments stopped | Mass PII exposure, loss of customer funds, regulator sanction or licence risk |
 
-**Bands and governance tiers**
+**Bands and governance tiers** (from the group's Capstone_Project_Ver2)
 
-Possible scores are 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 20 and 25. High is really 10 and 12. Critical is really 15, 16, 20 and 25.
-
-| Score | Band | Appetite | Requirement | Mandatory remediation | Review cycle |
+| Score | Band | Appetite | Requirement | Remediation SLA (default action due date) | Review cycle |
 |---|---|---|---|---|---|
-| 1-4 | Low | Within | Owner monitors. Not sent for acceptance | none | 365 days |
-| 5-9 | Medium | Within | Owner monitors. Not sent for acceptance. An optional action may use a 180-day suggested due date | none | 180 days |
-| 10-14 | High | **Above** | Reduce, transfer, avoid, or formal acceptance by CISO/CRO with justification and expiry | 90 days | 90 days |
-| 15-25 | Critical | **Above** | Same, on a shorter clock. Acceptance is still allowed, by CISO/CRO only | 30 days | 30 days |
+| 1-4 | Low | Within | Managed routinely by the risk owner | none | 365 days |
+| 5-9 | Medium | Within | Owner monitors with periodic control reviews | 180 days | 180 days |
+| 10-14 | High | **Above** | Treatment plan (reduce, transfer, avoid) **or** formal acceptance by CISO/CRO with justification and expiry | 90 days | 90 days |
+| 15-25 | Critical | **Above** | Immediate escalation, compensating controls, time-bound remediation; acceptance only by CISO/CRO | 30 days | 30 days |
 
-**Appetite statement (The Alajo):** low appetite for loss of customer funds, exposure of customer data or regulatory breach. **Any score of 10 or more is above appetite** and must be treated or formally accepted. Scores below 10 are monitored and are not sent for acceptance. Appetite is on the score: 1×5=5 is inside, 2×5=10 is above. The threshold is stored in `AppSetting` and every change is audited. A target that is still 10 or more needs its own acceptance. A treatment usually cuts likelihood; it cuts impact only when the consequence itself changes.
+**Appetite statement (The Alajo):** low appetite for loss of customer funds, exposure of customer data or regulatory breach. **Any score of 10 or more is above appetite** and must be treated or formally accepted. Scores below 10 may be managed by the risk owner. The threshold is stored in `AppSetting` and every change is audited.
 
 **Display:** "Likelihood 4 (Likely) × Impact 5 (Severe) = 20 → Critical. Above appetite (threshold 10). Remediation due within 30 days."
 
@@ -407,30 +403,30 @@ Built from the scenarios in Emmanuel's prototype and Capstone_Project_Ver2, plus
 
 | ID | Risk (asset) | L × I | Owner | Strategy | Demo state |
 |---|---|---|---|---|---|
-| R-001 | Wallet ledger race condition allowing double-spend (A-003) | 3×5=15 | Emmanuel | Reduce | Above appetite; target 1×5=5 |
-| R-002 | Payment gateway webhook spoofing crediting wallets without settlement (A-005) | 3×5=15 | Emmanuel | Reduce | **Completed action awaiting reassessment** (score still 15) |
-| R-003 | KYC/BVN images exposed from misconfigured identity document storage (A-016) | 4×5=20 | Gilbert | Reduce | **Overdue action** |
-| R-004 | Fund manager API credential leak enabling unauthorised redemption (A-009) | 3×5=15 | Anita | Reduce | Above appetite; target 1×5=5 |
-| R-005 | BOLA/IDOR on savings-goal endpoints in the mobile app (A-001) | 3×4=12 | Emmanuel | Reduce | Above appetite |
-| R-006 | Stale market pricing feed mispricing T-bill yields (A-010) | 4×4=16 | Anita | Reduce | Above appetite; two failures last quarter |
+| R-001 | Wallet ledger race condition allowing double-spend (A-003) | 4×5=20 | Emmanuel | Reduce | **Above appetite**, actions in progress |
+| R-002 | Payment gateway webhook spoofing crediting wallets without settlement (A-005) | 4×5=20 | Emmanuel | Reduce | **Completed action awaiting reassessment** (HMAC verification done) |
+| R-003 | KYC/BVN images exposed from misconfigured identity document storage (A-016) | 3×5=15 | Gilbert | Reduce | **Overdue action** (block public access and encryption) |
+| R-004 | Fund manager API credential leak enabling unauthorised redemption (A-009) | 3×5=15 | Anita | Reduce | Above appetite |
+| R-005 | BOLA/IDOR on savings-goal endpoints in the mobile app (A-001) | 4×4=16 | Emmanuel | Reduce | Above appetite |
+| R-006 | Poisoned or stale market pricing feed mispricing T-bill yields (A-010) | 3×4=12 | Anita | Reduce | In progress |
 | R-007 | Account takeover through social engineering of support agents (A-015) | 4×4=16 | Gilbert | Reduce | Above appetite |
-| R-008 | Card data captured in web app storage or error logs (A-002) | 2×5=10 | Emmanuel | Avoid | Target 1×2=2 after hosted fields |
-| R-009 | Insider abuse of the investment admin portal without maker-checker (A-011) | 2×4=8 | Anita | Reduce | Within appetite; owner still treating |
-| R-010 | Interception of SMS one-time passwords (A-017) | 2×5=10 | Gilbert | Accept | **Approved acceptance (valid)** |
-| R-011 | Unmasked PII in the reporting database replica (A-012) | 2×4=8 | Anita | Reduce | Within appetite; target 1×2 |
-| R-012 | Money laundering through structured micro-deposits (A-018) | 3×4=12 | Gilbert | Reduce | Above appetite; one strategy only |
-| R-013 | Credential stuffing and BVN lookup abuse on the KYC API (A-013) | 4×3=12 | Gilbert | Reduce | **Reassessed** (inherent 12 kept, residual 1×3=3) |
-| R-014 | Cyber disruption of the fund-manager API (A-009) | 3×4=12 | Anita | Accept | **Expired acceptance** |
-| R-015 | Privileged insider manipulation of ledger balances (A-003) | 2×5=10 | **Adeola (CISO)** | Accept | **Pending; only the CRO may decide** |
-| R-016 | Ransomware encrypting the customer database and backups (A-006) | 3×5=15 | Emmanuel | Reduce | Target 2×4=8, inside appetite |
-| R-017 | DDoS against the mobile and web apps at peak savings hours (A-001, A-002) | 3×3=9 | Emmanuel | Reduce | Within appetite; scrubbing is a control |
-| R-018 | Fake account creation with synthetic identities (A-014) | 3×3=9 | Gilbert | Reduce | Within appetite |
-| R-019 | Data breach at the customer support SaaS vendor (A-015) | 2×4=8 | Gilbert | Transfer | Target 2×3; likelihood unchanged |
-| R-020 | Sender-ID spoofing used to phish Alajo customers (A-017) | 5×4=20 | Gilbert | Reduce | Above appetite; reported every month |
-| R-021 | Unauthorised change of scheduled savings debits (A-004) | 2×3=6 | Emmanuel | Reduce | Within appetite; a cyber event, not a job fault |
-| R-022 | Tampered portfolio sync writing false holdings (A-008) | 2×4=8 | Anita | Reduce | Within appetite; not an acceptance |
+| R-008 | Card data captured in web app storage or error logs (A-002) | 2×5=10 | Emmanuel | Avoid | Move to hosted tokenisation fields; decommission action |
+| R-009 | Insider abuse of the investment admin portal without maker-checker (A-011) | 3×4=12 | Anita | Reduce | In progress |
+| R-010 | SMS OTP interception or delay through a single SMS aggregator (A-017) | 3×3=9 | Gilbert | Accept | **Approved acceptance (valid)** |
+| R-011 | Unmasked PII in the reporting database replica (A-012) | 2×4=8 | Anita | Reduce | Open, within appetite |
+| R-012 | Smurfing through structured micro-deposits evading fraud rules (A-018) | 4×4=16 | Gilbert | Reduce + Transfer | Above appetite; crime insurance |
+| R-013 | Credential stuffing and BVN lookup abuse on the KYC API (A-013) | 3×4=12 | Gilbert | Reduce | **Reassessed** (shows original 12 → residual 4 history) |
+| R-014 | Fund manager API downtime delaying unit allocations (A-009) | 3×4=12 | Anita | Accept | **Expired acceptance** |
+| R-015 | Privileged insider manipulation of ledger balances (A-003) | 2×5=10 | **Adeola (CISO)** | Accept | **Pending acceptance; only the CRO may decide** (dual-approver failover) |
+| R-016 | Ransomware encrypting the customer database and backups (A-006) | 3×5=15 | Emmanuel | Reduce | Above appetite |
+| R-017 | DDoS against the mobile and web apps during peak savings hours (A-001, A-002) | 3×3=9 | Emmanuel | Transfer | DDoS protection service contract |
+| R-018 | Bot-driven fake account creation with synthetic identities (A-014) | 3×3=9 | Gilbert | Reduce | Open |
+| R-019 | Customer support SaaS vendor data breach (A-015) | 2×4=8 | Gilbert | Transfer | Contract clauses + cyber insurance |
+| R-020 | Sender-ID spoofing of Alajo SMS/email used to phish customers (A-017) | 4×3=12 | Gilbert | Reduce | In progress |
+| R-021 | Savings engine scheduled-debit failure causing missed or double debits (A-004) | 2×4=8 | Emmanuel | Reduce | Open |
+| R-022 | Stale portfolio data in the portfolio management system after a failed sync (A-008) | 2×3=6 | Anita | Accept | **Pending acceptance**, for the live demo |
 
-The live demo creates a **new** risk with L4 × I5 = 20 (brief requirement). Seeded scores of 20 are R-003 and R-020. R-002 stays at 15 after its action is completed.
+The live demo creates a **new** risk with L4 × I5 = 20 (brief requirement); R-001 and R-002 already show the same score in seeded data.
 
 At least 14 treatment actions, e.g. ledger row locking and idempotency keys, HMAC webhook verification (**completed with evidence**), block public bucket access and KMS encryption (**overdue**), Vault-managed fund API tokens, UUIDs and object-level authorisation, ±2.5% price circuit breaker, maker-checker on admin portal, remove Tier-1 2FA override with a 24-hour cooling-off period, velocity-based AML rules, API rate limiting and WAF bot protection, immutable offline backups, hosted card fields, sender-ID registration and DMARC. Costs in ₦. Each linked to NIST CSF 2.0 and ISO 27001 control IDs and to the relevant obligations.
 

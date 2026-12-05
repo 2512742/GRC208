@@ -6,7 +6,7 @@ register functions as the API, so every rule and audit entry applies.
 
 All dates are relative to the day the seed runs (PLAN.md §4): initial assessments are recorded
 45 days ago, so review dates and (in P5) overdue actions still hold on demo day.
-v2 (P5) adds treatment decisions, 19 actions (one overdue, one completed awaiting
+v2 (P5) adds treatment decisions, 18 actions (one overdue, one completed awaiting
 reassessment, one completed and reassessed), placeholder evidence PDFs, and acceptances
 (valid, expired, and two pending, one of them on the CISO's own risk).
 """
@@ -211,8 +211,8 @@ def _treatment_story(
             session,
             actor(users["anita"]),
             risks["R-014"],
-            justification="T+1 reconciliation was accepted for one month while a queue was "
-            "funded. The score of 12 stays above appetite until that queue is live.",
+            justification="T+1 reconciliation keeps customers whole while the fund manager "
+            "improves availability.",
             proposed_expiry=demo_day - timedelta(days=14),
         )
     with at(43):
@@ -253,8 +253,8 @@ def _treatment_story(
             session,
             actor(users["gilbert"]),
             risks["R-010"],
-            justification="No SMS interception has been booked. An authenticator-app rollout "
-            "is planned for next year, so the score of 10 is accepted until that expiry.",
+            justification="A second SMS aggregator costs more than the expected loss; OTP "
+            "failures are rare and retried automatically.",
             proposed_expiry=demo_day + timedelta(days=150),
         )
     with at(38):
@@ -293,7 +293,7 @@ def _treatment_story(
         report.completed += 1
         report.evidence += 1
 
-    # R-013: action completed, then reassessed (inherent 4 x 3 = 12 kept, residual 1 x 3 = 3).
+    # R-013: action completed, then reassessed with evidence (original 12, residual 4).
     if "T-011" in actions:
         complete("T-011", 6)
         with at(3):
@@ -309,22 +309,21 @@ def _treatment_story(
                 actor(users["omotayo"]),
                 risks["R-013"],
                 likelihood=1,
-                impact=3,
-                rationale="Rate limiting and bot rules verified in two weeks of WAF logs. "
-                "Attempts are now rare. A lookup that still got through would remain a "
-                "moderate quota and status leak, so impact stays 3.",
+                impact=4,
+                rationale="Rate limiting and bot rules verified in two weeks "
+                "of WAF logs; abuse attempts now blocked.",
                 evidence=checked,
                 content=content,
             )
         report.reassessed += 1
         report.evidence += 1
 
-    # R-002: completed two days ago, awaiting reassessment (score still 3 x 5 = 15).
+    # R-002: completed two days ago, awaiting reassessment (score still 20).
     if "T-002" in actions:
         complete("T-002", 2)
 
-    # Pending: the CISO's own risk. Only the CRO may decide. Scores under 10 are not accepted.
-    with at(1):
+    # Pending: the CISO's own risk (only the CRO may decide) and one for the live demo.
+    with at(2):
         tr.request_acceptance(
             session,
             actor(users["adeola"]),
@@ -333,7 +332,16 @@ def _treatment_story(
             "query logging; PAM rollout is budgeted for next year.",
             proposed_expiry=demo_day + timedelta(days=180),
         )
-    report.acceptances += 1
+    with at(1):
+        tr.request_acceptance(
+            session,
+            actor(users["anita"]),
+            risks["R-022"],
+            justification="Stale holdings self-correct at the next sync and customers can "
+            "refresh; impact is low.",
+            proposed_expiry=demo_day + timedelta(days=120),
+        )
+    report.acceptances += 2
 
 
 def _people(session: Session, password: str, report: SeedReport) -> dict[str, User]:
