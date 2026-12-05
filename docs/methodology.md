@@ -1,8 +1,8 @@
 # The Alajo scoring methodology
 
-The group agreed on 5 December 2026 that the submission follows the live app at https://thealajo.tinex.tech. This file has two parts.
+This file has two parts.
 
-**Current method.** Sections 1 to 5 are the method on that app: the 12-month likelihood bands, the impact words on the How scoring works page, Medium treated within 180 days, and the 22 seeded risks with the scores and titles the app shows.
+**Current method.** Sections 1 to 5 are the method on the live app at https://thealajo.tinex.tech: the 12-month likelihood bands, the impact words on the How scoring works page, Medium treated within 180 days, and the 22 seeded risks with the scores and titles the app shows.
 
 **Version 2.** The rescored method is kept at the end, under "Version 2: proposed improvements", so that work stays on record. It is not the submission baseline.
 
