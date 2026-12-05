@@ -4,7 +4,7 @@ Paste section 1 into the E-Campus "Additional information / your contribution" b
 
 ## 1. Additional information / your contribution
 
-I was a member of WS5 Presentation, responsible for the slides. I finished the 12 slides (GRC208_Group1_Slides.pptx), kept them plain and consistent with the report, and checked that every screenshot on them is labelled with its evidence ID (D1, E02, E11, E17). [Write what you changed.] One decision I made was [describe one, for example what to cut so each slide carries one message]. For peer verification, I checked that the slides match Farida's video script.
+I was a member of WS5 Presentation, responsible for the slides. I finished the 12 slides (GRC208_Group1_Slides.pptx), kept them plain and consistent with the report, and checked that every screenshot on them is labelled with its evidence ID (D1, E02, E11, E17). For peer verification, I checked that the slides match Farida's video script.
 
 Evidence: WS5-presentation/slides/GRC208_Group1_Slides.pptx
 
