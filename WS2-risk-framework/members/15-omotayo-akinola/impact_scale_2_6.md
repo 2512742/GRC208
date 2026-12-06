@@ -1,3 +1,5 @@
+Status: proposed Version 2 impact scale. The live application describes impact in words only (see docs/methodology.md).
+
 # 2.6 Impact scale
 
 The scale below is the one in `docs/methodology.md`. Do not keep a second set of naira amounts.
