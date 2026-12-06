@@ -29,32 +29,26 @@ IMPACT_LABELS: dict[int, str] = {
     4: "Major",
     5: "Severe",
 }
-# Single scale for The Alajo (docs/methodology.md). Settings may override these texts.
-# Likelihood is how often the event is expected with today's controls, not how certain
-# the weakness is. Impact uses ₦3 billion of capital; the highest dimension wins.
+# What each level means. Drafts taken from the group's prototype, with its US-dollar loss
+# figures left out: the risk framework team adds the ₦ ranges through the settings, which
+# override these defaults (AppSetting.likelihood_definitions / impact_definitions).
 DEFAULT_LIKELIHOOD_DEFINITIONS: tuple[str, ...] = (
-    "Less than once in 5 years, with controls as they are today. No event of this type "
-    "has been seen, and it would take exceptional circumstances.",
-    "Once in 2 to 5 years. It would take a targeted effort, or a few people in a position "
-    "to cause it. Finding a weakness is not itself this level.",
-    "About once a year. There is some exposure, a known attempt, or one similar event "
-    "in the past year.",
-    "Several times a year. The asset is exposed and this event is already happening, "
-    "or it is actively targeted.",
-    "Expected monthly, or it is happening now.",
+    "May occur only in exceptional circumstances (under 5% chance in 12 months).",
+    "Could occur at some time (5% to 20%); needs a targeted attacker and several control failures.",
+    "Might occur (21% to 50%); known exploit patterns exist and exposure is moderate.",
+    "Will probably occur (51% to 80%); active scanning or attack campaigns have been seen.",
+    "Expected to occur (over 80%); an exposed weakness or a recurring incident.",
 )
 DEFAULT_IMPACT_DEFINITIONS: tuple[str, ...] = (
-    "Under ₦3 million (under 0.1% of ₦3 billion capital), under 100 customers materially "
-    "harmed, or under 1 hour. No regulatory notice and no loss of customer funds.",
-    "₦3 million to ₦30 million (0.1% to 1% of capital), 100 to 1,000 customers, or 1 to 4 "
-    "hours. Fixed internally.",
-    "₦30 million to ₦150 million (1% to 5% of capital), 1,000 to 10,000 customers, or 4 to "
-    "24 hours. A reportable incident in one service.",
-    "₦150 million to ₦600 million (5% to 20% of capital), 10,000 to 65,000 customers, or "
-    "24 to 72 hours. Regulatory inquiry, or exposure of financial or identity data.",
-    "Over ₦600 million (over 20% of capital), over 65,000 customers, or over 72 hours. "
-    "Systemic failure, a major data breach, sanctions or licence risk. Direct loss of "
-    "customer funds at book level is severe.",
+    "Minimal disruption (under 1 hour); negligible financial loss; no regulatory or customer "
+    "impact.",
+    "Local service degradation (1 to 4 hours); minor financial loss; fixed internally.",
+    "Significant disruption to a business unit (4 to 24 hours); moderate financial loss; "
+    "reportable incident.",
+    "Critical outage (24 to 72 hours); major financial loss; regulatory inquiry and customer "
+    "churn.",
+    "Systemic failure (over 72 hours); severe financial loss; major data breach, sanctions or "
+    "licence risk.",
 )
 LEVEL_COUNT = 5
 
@@ -138,9 +132,7 @@ class ScoreResult:
             text += f"Above appetite (threshold {self.appetite_threshold})."
         else:
             text += f"Within appetite (threshold {self.appetite_threshold})."
-        # A due date is mandatory only above appetite. Under the line the owner monitors
-        # on the review cycle, even when the band has a suggested action duration.
-        if self.above_appetite and self.sla_days is not None:
+        if self.sla_days is not None:
             text += f" Remediation due within {self.sla_days} days."
         return text
 

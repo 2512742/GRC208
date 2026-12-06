@@ -2,20 +2,38 @@ Status: proposed Version 2 impact scale. The live application describes impact i
 
 # 2.6 Impact scale
 
-The scale below is the one in `docs/methodology.md`. Do not keep a second set of naira amounts.
+Basis: Financial impact levels are set as a share of The Alajo's capital reserves of ₦3 billion, the buffer available to absorb losses. Severe starts at 20% of capital, a loss that would seriously threaten the company's ability to keep operating. The low appetite for loss of customer funds, exposure of customer data and regulatory breach is applied through the appetite threshold: any score of 10 or more is above appetite, so an impact 5 risk is above appetite even at likelihood 2. Customer bands are based on 650,000 registered customers.
 
-Basis: financial levels are a share of The Alajo's capital reserves of ₦3 billion. Severe starts at 20% of capital (₦600 million). Customer counts are people materially harmed, out of 650,000 registered customers. A risk takes the highest level reached on money, customers, downtime, or regulatory effect.
+Impact 1, Negligible
+Financial loss: under ₦3 million (under 0.1% of capital)
+Customers affected: under 100
+Service disruption: under 1 hour
+Effect: negligible financial loss, no regulatory or customer impact
 
-Likelihood is frequency with today's controls (Rare = less than once in 5 years, through Almost certain = monthly or happening now). It is not a percentage, and it is not "how sure we are the bug exists."
+Impact 2, Minor
+Financial loss: ₦3 million to ₦30 million (0.1% to 1% of capital)
+Customers affected: 100 to 1,000
+Service disruption: 1 to 4 hours
+Effect: local service degradation, fixed internally
 
-Impact 1, Negligible. Under ₦3 million. Under 100 customers. Under 1 hour. No regulatory notice and no loss of customer funds.
+Impact 3, Moderate
+Financial loss: ₦30 million to ₦150 million (1% to 5% of capital)
+Customers affected: 1,000 to 10,000
+Service disruption: 4 to 24 hours
+Effect: significant disruption to a business unit, reportable incident
 
-Impact 2, Minor. ₦3 million to ₦30 million. 100 to 1,000 customers. 1 to 4 hours. Fixed internally.
+Impact 4, Major
+Financial loss: ₦150 million to ₦600 million (5% to 20% of capital)
+Customers affected: 10,000 to 65,000 (up to 10% of customers)
+Service disruption: 24 to 72 hours
+Effect: critical outage, regulatory inquiry and customer churn
 
-Impact 3, Moderate. ₦30 million to ₦150 million. 1,000 to 10,000 customers. 4 to 24 hours. A reportable incident in one service.
+Impact 5, Severe
+Financial loss: above ₦600 million (over 20% of capital)
+Customers affected: over 65,000
+Service disruption: over 72 hours
+Effect: systemic failure, major data breach, sanctions or licence risk
 
-Impact 4, Major. ₦150 million to ₦600 million. 10,000 to 65,000 customers. 24 to 72 hours. A regulatory inquiry, or exposure of financial or identity data.
+Rule: a risk takes the highest impact level reached on any one dimension.
 
-Impact 5, Severe. Over ₦600 million. Over 65,000 customers. Over 72 hours. Systemic failure, a major data breach, sanctions, or licence risk. Direct loss of customer funds at book level is severe.
-
-Bands: Low 1 to 4, Medium 5 to 9, High 10 to 14, Critical 15 to 25. Scores of 10 or more are above appetite. Mandatory remediation is 90 days for High and 30 days for Critical. Low and Medium are reviewed (365 and 180 days) and are not given a remediation order.
+Likelihood, bands and appetite are unchanged and follow the RiskTrack "How scoring works" page: score is likelihood times impact (1 to 25); Critical 15 to 25, High 10 to 14, Medium 5 to 9, Low 1 to 4; scores of 10 or more are above appetite.

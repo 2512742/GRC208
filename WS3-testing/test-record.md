@@ -15,7 +15,7 @@ This is the group's record of tests **run by hand on the live site**, https://th
 ## Rules so we don't break the demo for everyone
 
 - **Use your own test data.** Create risks with titles starting `TEST <your name>`, for example "TEST Ebere: weak admin passwords". Never complete, reassess or approve the demo risks (R-001 to R-022), except where a step says so.
-- Do **not** approve or reject R-015, and do not reassess R-002: the demonstration video needs them as they are. R-022 is inside appetite and has no acceptance request.
+- Do **not** approve or reject R-015 or R-022, and do not reassess R-002: the demonstration video needs them as they are.
 - Do not change passwords or create recovery codes on the shared accounts.
 - Personas: `omotayo` (GRC analyst), `emmanuel`, `anita`, `gilbert` (risk owners), `adeola` (CISO, approver), `kelechi` (CRO, approver), `ernestina` (auditor, read-only), `admin` (administrator).
 - A small PDF or PNG of your own (any harmless file under 4 MB) is enough as evidence for uploads.

@@ -5,10 +5,10 @@ Owner: Farida Baberin-Yor Beacher (WS5). Short answers for the questions the bri
 ## Scoring
 
 **Why 1 to 5 scales and these bands?**
-The brief fixes the 1 to 5 scales. Five points are easy to agree in a workshop. Multiplying them produces only 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 20 and 25, so High (10 to 14) is really 10 and 12, and Critical (15 to 25) is really 15, 16, 20 and 25. Bands: Low 1 to 4, Medium 5 to 9, High 10 to 14, Critical 15 to 25. Code: `WS1-development/app/backend/app/services/scoring.py`; all 25 likelihood and impact pairs are tested (T03). The words are in `docs/methodology.md`.
+The brief fixes the 1 to 5 scales. Five points are easy to agree on in a workshop and give 25 cells, enough to separate risks without false precision. Bands: Low 1 to 4, Medium 5 to 9, High 10 to 14, Critical 15 to 25 (report 2.5). Code: `WS1-development/app/backend/app/services/scoring.py`; all 25 combinations are tested (T03).
 
 **Why is the appetite threshold 10?**
-The Alajo has a low appetite for loss of customer funds, exposure of customer data and regulatory breach. Ten is where High begins, so every High and Critical risk must be treated or formally accepted, while Low and Medium are monitored by the owner and are not sent for acceptance. Appetite is on the score, not on impact alone: likelihood 1 × impact 5 = 5 is inside the line, and likelihood 2 × impact 5 = 10 is above it. The boundary is tested both ways: 9 is within and does not say "remediation due"; 10 is above (T04). It is an admin setting; changes are audited and old assessments keep the threshold that applied.
+The Alajo has a low appetite for loss of customer funds, exposure of customer data and regulatory breach. Ten is where High begins, so every High and Critical risk must be treated or formally accepted, while Low and Medium can be managed by the owner. The boundary is tested both ways: 9 is within, 10 is above (T04). It is an admin setting; changes are audited and old assessments keep the threshold that applied.
 
 **How does a user know how a score was calculated?**
 Every assessment stores its explanation, for example "Likelihood 4 (Likely) × Impact 5 (Severe) = 20 → Critical. Above appetite (threshold 10). Remediation due within 30 days." Show it on any risk page.
@@ -60,7 +60,7 @@ SQLite needs no setup for graders and suits one server; PostgreSQL (Neon) suits 
 Out of the brief's scope and time. A future adapter could turn scanner findings into proposed risks through the same validation as CSV import.
 
 **What would you do next?**
-Reminders by email or Teams, single sign-on and multi-factor authentication, and scanner or SIEM adapters (report 6.1). Impact is already expressed in naira in `docs/methodology.md`.
+Reminders by email or Teams, single sign-on and multi-factor authentication, risk quantified in ₦, and scanner or SIEM adapters (report 6.1).
 
 ## Possible tough questions
 

@@ -24,7 +24,7 @@ Business objectives: protect customer funds and personal data, keep the platform
 Current weakness: risks are held in separate spreadsheets, scoring is inconsistent, deadlines are missed, and management cannot see risks above appetite. RiskTrack addresses this.
 
 ## 2. Risk appetite statement
-The full method is `docs/methodology.md`. The Alajo has a low appetite for loss of customer funds, exposure of customer data and regulatory breach. Appetite is judged on the score, not on impact alone. Any score of 10 or more (likelihood times impact, each 1 to 5) is above appetite and must be treated or formally accepted by the CISO or the CRO, with a justification and an expiry date. A score under 10 is monitored by the owner on the review cycle and is not sent for acceptance. Likelihood 1 × impact 5 = 5 is inside the line. Likelihood 2 × impact 5 = 10 is above it.
+The Alajo has a low appetite for loss of customer funds, exposure of customer data and regulatory breach. Any risk scoring 10 or more (likelihood times impact, each rated 1 to 5) is above appetite and must be treated or formally accepted by an authorised approver, with a justification and an expiry date. Risks scoring below 10 may be managed by the risk owner within the review cycle for their band.
 
 ## 3. Governance roles
 Board and management: receive the dashboard and management report and set the appetite.
