@@ -10,7 +10,7 @@ The Alajo has a low appetite for loss of customer funds, exposure of customer da
 
 ### 1.2 Risk capacity
 
-The Alajo holds capital reserves of ₦3 billion and customer funds of ₦85 billion under management, held with partner banks. Capital reserves are the buffer available to absorb losses, so financial impact levels are set as a share of that figure. A loss above ₦600 million, which is 20% of capital, is rated Severe.
+The Alajo holds capital reserves of ₦3 billion and customer funds of ₦85 billion under management, held with partner banks. Capital reserves are the buffer available to absorb losses. The proposed Version 2 of the scoring method (docs/methodology.md) sets financial impact levels as a share of that figure, with Severe starting at 20% of capital (₦600 million). The live application describes impact in words only.
 
 ### 1.3 Risk tolerance
 
