@@ -1,0 +1,3 @@
+risk_code,title,asset_codes,owner_username,likelihood,impact,category,obligations,threat,vulnerability,business_impact,rationale,description
+,Referral bonus abuse through fake sign-ups,A-001,gilbert,3,3,fraud,CBN-05,Fraudsters create fake accounts to claim referral bonuses,Bonuses are paid before the new account is verified,Direct loss from bonus payouts and inflated customer numbers,Two referral rings were found last quarter,Referral bonus abuse
+,Statement emails sent to the wrong customer,A-002,anita,2,4,data protection,NDPA-02,A mapping error sends one customer's statement to another,No check that the email address matches the account holder,Personal data breach reportable to the NDPC within 72 hours,One near miss in testing,Misdirected investment statements

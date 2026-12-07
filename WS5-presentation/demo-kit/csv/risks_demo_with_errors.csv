@@ -1,0 +1,7 @@
+risk_code,title,asset_codes,owner_username,likelihood,impact,category,obligations,threat,vulnerability,business_impact,rationale,description
+,Valid row: weak passwords on staff laptops,A-001,emmanuel,3,3,access,NDPA-02,Attackers guess staff laptop passwords,No password policy enforced on laptops,Access to internal systems,Audit finding,Weak laptop passwords
+,Likelihood out of range,A-001,emmanuel,6,3,access,,t,v,b,r,Likelihood 6 is not allowed
+,Unknown owner,A-001,nobody,2,2,access,,t,v,b,r,Owner does not exist
+,No asset linked,,gilbert,2,2,access,,t,v,b,r,Every risk needs an asset
+,Unknown asset code,A-999,gilbert,2,2,access,,t,v,b,r,A-999 does not exist
+,Valid row: weak passwords on staff laptops,A-001,emmanuel,3,3,access,NDPA-02,Duplicate of row 2,v,b,r,Same title as row 2

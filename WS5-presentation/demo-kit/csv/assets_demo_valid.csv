@@ -1,0 +1,4 @@
+asset_code,name,asset_type,service_code,owner_username,classification,obligations,description
+,Referral bonus engine,application,S1,emmanuel,internal,NDPA-02,Calculates referral bonuses for new savers
+,Investment statements generator,application,S2,anita,confidential,NDPA-02;SEC-02,Monthly statements for investment customers
+,Call recording archive,data_store,S3,gilbert,confidential,NDPA-02,Recorded support calls kept for 2 years
