@@ -235,6 +235,23 @@ export function ActionDialog({
   const [cost, setCost] = useState(action?.estimated_cost_ngn ?? "");
   const [controlIds, setControlIds] = useState<number[]>(action?.controls.map((c) => c.id) ?? []);
   const [filter, setFilter] = useState("");
+  const [cancelReason, setCancelReason] = useState("");
+
+  const cancel = useMutation({
+    mutationFn: () => {
+      const note = `Cancelled on ${isoDay(0)}: ${cancelReason.trim()}`;
+      return api.patch<ActionOut>(`/actions/${action!.id}`, {
+        status: "cancelled",
+        description: description ? `${description}\n\n${note}` : note,
+      });
+    },
+    onSuccess: (saved) => {
+      toast.success(`${saved.action_code} cancelled.`);
+      refresh();
+      onClose();
+    },
+  });
+  const canCancel = !!action && action.status !== "completed" && action.status !== "cancelled";
 
   const m = useMutation({
     mutationFn: () => {
@@ -327,6 +344,31 @@ export function ActionDialog({
             )}
           </div>
         </fieldset>
+        {canCancel && (
+          <details className="border border-line p-3">
+            <summary className="cursor-pointer text-sm font-semibold">Cancel this action</summary>
+            <p className="mt-2 text-sm text-muted">
+              For an action that is no longer needed, for example a duplicate. It stays in the register as Cancelled, with
+              your reason, and the change is recorded in the audit log.
+            </p>
+            {cancel.error && <Notice tone="danger">{errorText(cancel.error)}</Notice>}
+            <TextArea
+              label="Reason"
+              minLength={10}
+              value={cancelReason}
+              onChange={(e) => setCancelReason(e.target.value)}
+              hint="At least 10 characters, e.g. Duplicate of T-019, created twice by mistake."
+            />
+            <button
+              type="button"
+              className="btn-danger mt-2"
+              disabled={cancelReason.trim().length < 10 || cancel.isPending}
+              onClick={() => cancel.mutate()}
+            >
+              {cancel.isPending ? "Cancelling…" : `Cancel ${action!.action_code}`}
+            </button>
+          </details>
+        )}
       </form>
     </Modal>
   );
