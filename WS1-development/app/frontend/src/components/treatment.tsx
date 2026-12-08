@@ -1,5 +1,5 @@
 /** Treatment and governance dialogs and the evidence list (U3), shared by several screens. */
-import { ArrowDownTrayIcon, ArrowPathIcon, PaperClipIcon } from "@heroicons/react/24/outline";
+import { ArrowDownTrayIcon, ArrowPathIcon, EyeIcon, PaperClipIcon } from "@heroicons/react/24/outline";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
@@ -18,6 +18,7 @@ import type {
 } from "../api/types";
 import { IMPACT_LABELS, LIKELIHOOD_LABELS, bandFor, formatBytes, previewExplanation, titleCase } from "../lib/format";
 import { isoDay } from "../lib/time";
+import { EvidenceViewer, FilePreview, previewKind } from "./FileViewer";
 import { RubricToggle } from "./methodology";
 import { Modal } from "./Modal";
 import { BandBadge, Explanation } from "./risk";
@@ -69,6 +70,12 @@ function FileField({
           ? `This file is ${formatBytes(file.size)}; the limit is 4 MB.`
           : (hint ?? "PDF, PNG, JPG, CSV, TXT, XLSX or DOCX, up to 4 MB. Stored privately; never public.")}
       </div>
+      {file && !tooBig && previewKind(file.name, file.type) !== "none" && (
+        <div className="mt-1" data-testid="upload-preview">
+          <div className="label-caps mb-1">Preview: check this is the right file</div>
+          <FilePreview blob={file} name={file.name} compact />
+        </div>
+      )}
     </div>
   );
 }
@@ -662,6 +669,7 @@ export function EvidenceList({
   const toast = useToast();
   const [uploading, setUploading] = useState(false);
   const [replacing, setReplacing] = useState<EvidenceOut | null>(null);
+  const [viewing, setViewing] = useState<EvidenceOut | null>(null);
   const q = useQuery({
     queryKey: ["evidence", target.type, target.id],
     queryFn: () => api.get<EvidenceOut[]>("/evidence", { target_type: target.type, target_id: target.id }),
@@ -679,7 +687,14 @@ export function EvidenceList({
               <PaperClipIcon className="hidden h-4 w-4 shrink-0 text-muted sm:block" aria-hidden />
               <div className="min-w-0 flex-1">
                 <div className="truncate font-medium">
-                  {ev.original_name}
+                  <button
+                    type="button"
+                    className="max-w-full truncate text-left text-accent hover:underline"
+                    onClick={() => setViewing(ev)}
+                    title={`View ${ev.original_name}`}
+                  >
+                    {ev.original_name}
+                  </button>
                   {ev.superseded_by_id && <span className="chip ml-2">Superseded</span>}
                 </div>
                 <div className="text-xs text-muted">
@@ -691,6 +706,9 @@ export function EvidenceList({
                 </div>
               </div>
               <div className="flex gap-1">
+                <button type="button" className="btn-ghost btn-sm" onClick={() => setViewing(ev)}>
+                  <EyeIcon className="h-4 w-4" aria-hidden /> View
+                </button>
                 <button
                   type="button"
                   className="btn-ghost btn-sm"
@@ -717,6 +735,7 @@ export function EvidenceList({
       )}
       {uploading && <UploadEvidenceDialog open target={target} onClose={() => setUploading(false)} />}
       {replacing && <UploadEvidenceDialog open target={target} supersedes={replacing} onClose={() => setReplacing(null)} />}
+      {viewing && <EvidenceViewer evidence={viewing} onClose={() => setViewing(null)} />}
     </div>
   );
 }

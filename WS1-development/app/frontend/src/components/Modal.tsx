@@ -10,6 +10,7 @@ export function Modal({
   children,
   footer,
   wide,
+  full,
 }: {
   open: boolean;
   title: ReactNode;
@@ -17,6 +18,8 @@ export function Modal({
   children: ReactNode;
   footer?: ReactNode;
   wide?: boolean;
+  /** Large viewer: the whole screen on phones, most of it on wider screens. */
+  full?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -68,7 +71,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`flex max-h-[92vh] w-full flex-col border border-line bg-surface ${wide ? "sm:max-w-3xl" : "sm:max-w-lg"}`}
+        className={`flex w-full flex-col border border-line bg-surface ${full ? "h-[100dvh] sm:h-[92dvh] sm:max-w-5xl" : `max-h-[92vh] ${wide ? "sm:max-w-3xl" : "sm:max-w-lg"}`}`}
       >
         <div className="card-header">
           <h2 id={titleId} className="text-base font-semibold">

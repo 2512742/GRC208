@@ -15,7 +15,10 @@ function serviceWorker(): Plugin {
     name: "risktrack-service-worker",
     apply: "build",
     generateBundle(_options, bundle) {
-      const built = Object.keys(bundle).filter((f) => /\.(js|css)$/.test(f) && f.startsWith("assets/"));
+      // The PDF.js worker (1.4 MB) is fetched the first time someone opens a PDF, not at install.
+      const built = Object.keys(bundle).filter(
+        (f) => /\.(js|css)$/.test(f) && f.startsWith("assets/") && !f.includes("pdf.worker"),
+      );
       const shell = ["/", "/index.html", "/theme-init.js", "/manifest.webmanifest", "/favicon.svg?v=2", "/icons/icon-192.png?v=2", "/icons/icon-512.png?v=2", "/icons/maskable-512.png?v=2", "/icons/apple-touch-icon.png?v=2"];
       const precache = [...shell, ...built.map((f) => `/${f}`)];
       const version = createHash("sha256").update(precache.join("|")).digest("hex").slice(0, 12);
@@ -35,7 +38,18 @@ export default defineConfig({
     port: 5173,
     proxy: { "/api": { target: "http://127.0.0.1:8000", changeOrigin: false } },
   },
-  build: { outDir: "dist", sourcemap: false, chunkSizeWarningLimit: 700 },
+  build: {
+    outDir: "dist",
+    sourcemap: false,
+    chunkSizeWarningLimit: 700,
+    // The PDF.js worker ships as .mjs; serve it as .js so every server labels it as JavaScript.
+    rollupOptions: {
+      output: {
+        assetFileNames: (a) =>
+          (a.names?.[0] ?? "").endsWith(".mjs") ? "assets/[name]-[hash].js" : "assets/[name]-[hash][extname]",
+      },
+    },
+  },
   test: {
     environment: "jsdom",
     globals: true,
