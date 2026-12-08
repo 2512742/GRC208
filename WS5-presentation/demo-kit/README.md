@@ -16,16 +16,16 @@ The files pass the app's checks: every PDF is accepted as evidence; `bad-files/r
 
 ## Scenarios
 
-Sign in at https://thealajo.tinex.tech. The password is in the private link Ocen shared. The scenarios assume the demo data as seeded (see "Before recording" below).
+Sign in at https://thealajo.tinex.tech. The password is in the private link Ocen shared. The scenarios use the live data as it is now (no reseed).
 
 | # | Who signs in | What to do | File | What the viewer should see |
 |---|---|---|---|---|
 | 1 | `omotayo` (GRC analyst) | Dashboard: heat map (Residual and Inherent tabs), above-appetite count, overdue T-003 | - | The register at a glance |
 | 2 | `omotayo` | New risk, likelihood 4 and impact 5 | - | 4×5=20, Critical, above appetite, with the calculation and "View scoring rubric" |
 | 3 | `emmanuel` (risk owner) | Treatment actions → T-001 → Complete with evidence | `evidence/actions/T-001-load-test-report.pdf` | Action completed; R-001 stays at 20, "Awaiting reassessment" |
-| 4 | `omotayo` | R-001 → Reassess now → likelihood 1, impact 5 | `evidence/reassessments/R-001-reassessment-evidence.pdf` | Inherent 20, Residual 5 (was 20), after T-001; both kept in the history |
-| 5 | `adeola` (CISO) | Acceptances → R-015 (her own risk) → Approve or reject | - | Refused: "You own this risk, so another approver must decide" |
-| 6 | `kelechi` (CRO) | Approve R-015 | (optional) `evidence/risk/R-015-compensating-controls-memo.pdf` on R-015's Evidence tab first | Approved with an expiry date |
+| 4 | `omotayo` | R-002 (already awaiting reassessment after T-002) → Reassess now → likelihood 1, impact 5 | `evidence/reassessments/R-002-reassessment-evidence.pdf` | Inherent 20, Residual 5 (was 20), after T-002; both kept in the history. (R-001 can be reassessed the same way after scene 3, with the R-001 file.) |
+| 5 | `omotayo`, then `adeola` (CISO) | Omotayo creates a risk owned by **Adeola**, e.g. "Shared administrator account on the reporting database", likelihood 2, impact 5. Adeola opens it → Acceptance tab → Request risk acceptance (30+ character justification, expiry in 3 to 6 months), then Acceptances → Approve or reject | (optional) `evidence/risk/R-015-compensating-controls-memo.pdf` on the risk's Evidence tab | Adeola is refused: "You own this risk, so another approver must decide" |
+| 6 | `kelechi` (CRO) | Acceptances → approve that request | - | Approved with an expiry date |
 | 7 | `omotayo` | Acceptances → Expired: R-014 | - | Expired acceptance flagged for review |
 | 8 | `kelechi` | Reports → filter → PDF and CSV | - | Report stamped with who generated it and when |
 | 9 | `omotayo` | CSV import → Risks → upload, preview | `csv/risks_demo_with_errors.csv` | 1 valid, 4 rejected with reasons, 1 duplicate; cancel |
@@ -37,4 +37,8 @@ Spare evidence for every other action (T-002 to T-018) lets you complete any act
 
 ## Before recording
 
-Testing has changed the live data: R-015 and R-022 have been approved, R-023 and R-024 were added by the import and manual tests, and T-020 is a duplicate. Scenes 5 and 6 need R-015 pending again. Reseeding the live site restores every seeded state with dates relative to that day (it is a group decision, see the WS1 notes in the meeting summary). Record soon after the reseed so the overdue and expiry examples hold.
+We are **not** reseeding: the live data keeps its dates, the testers' records and the 24 risks (22 seeded, R-023 added by the CSV import test and R-024 in manual testing). The test duplicate T-020 has been cancelled and R-024 renamed, both through the app.
+
+1. Tell Ocen the recording time: he takes a backup just before. If a take goes wrong, that backup can be restored as a whole (records are never edited one by one, so the audit log stays verifiable).
+2. Each scene changes the live data (that is the point of a demo), so do each one once, in the order above.
+3. Previewing a CSV and then cancelling it changes nothing. Committing `assets_demo_valid.csv` adds 3 assets; skip that commit unless you want to show it.
