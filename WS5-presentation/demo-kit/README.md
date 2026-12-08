@@ -8,7 +8,7 @@ The files pass the app's checks: every PDF is accepted as evidence; `bad-files/r
 
 | Folder | Files | Use |
 |---|---|---|
-| `evidence/actions/` | One PDF per treatment action, `T-001` to `T-018` (see the table below) | Upload with **Complete with evidence** on that action |
+| `evidence/actions/` | One PDF per treatment action, `T-001` to `T-019` (see the table below) | Upload with **Complete with evidence** on that action |
 | `evidence/reassessments/` | `R-001`, `R-002`, `R-005`, `R-007` | Upload when **reassessing** that risk |
 | `evidence/risk/` | `R-015-compensating-controls-memo.pdf` | Upload on R-015's **Evidence** tab before requesting acceptance |
 | `csv/` | `assets_demo_valid.csv` (3 rows), `risks_demo_valid.csv` (2 rows), `risks_demo_with_errors.csv` | **CSV import** |
@@ -38,8 +38,9 @@ Each file name starts with the **action code** you see on the action's card unde
 | **T-016** | Mask PII columns in the reporting replica | R-011: Unmasked customer PII in the reporting database | `anita` | `T-016-data-masking-test.pdf` | Open: upload this file with **Complete with evidence** when you complete it |
 | **T-017** | Device fingerprinting and stronger liveness checks at onboarding | R-018: Fake account creation with synthetic identities | `gilbert` | `T-017-onboarding-control-test.pdf` | Open: upload this file with **Complete with evidence** when you complete it |
 | **T-018** | Make scheduled debit jobs idempotent | R-021: Missed or double scheduled debits in the savings engine | `emmanuel` | `T-018-batch-job-change-record.pdf` | Open: upload this file with **Complete with evidence** when you complete it |
+| **T-019** | Enforce MFA for Admin accounts | R-024: Weak passwords on administrator accounts (added during testing) | `emmanuel` | `T-019-administrator-mfa-rollout-record.pdf` | Completed: **file already attached** (it supersedes the screenshot uploaded in testing), nothing to do |
 
-T-019 (on R-024) is also completed and already has the evidence Ebere uploaded in testing. T-020 is cancelled.
+T-020 (on R-024) is a duplicate created in testing and is cancelled.
 
 ## Scenarios
 

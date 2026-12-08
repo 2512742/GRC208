@@ -121,6 +121,18 @@ ACTIONS: dict[str, tuple[str, list[tuple[str, str]]]] = {
         ("Reconciliation of 30 days of debits", "No missed or doubled debits")]),
 }
 
+# Actions created on the live site after seeding (not in sample_data): code -> (risk, title, owner, controls).
+LIVE_ONLY = {
+    "T-019": ("R-024", "Weak passwords on administrator accounts", "Enforce MFA for Admin accounts", "emmanuel",
+              "PR.AA;A.5.17"),
+}
+ACTIONS["T-019"] = ("Administrator MFA rollout record", [
+    ("Administrator accounts in scope (portal, cloud console, database)", "14 accounts"),
+    ("Multi-factor authentication enforced", "14 of 14; sign-in without MFA refused"),
+    ("Password policy for administrators", "16+ characters; breached-password check on"),
+    ("Test sign-in with the password only", "Refused; event logged"),
+    ("Shared administrator accounts", "2 found and disabled; named accounts issued")])
+
 # Evidence for reassessments likely to be shown on video: risk, follows action, new score note.
 REASSESSMENTS: dict[str, tuple[str, str, list[tuple[str, str]]]] = {
     "R-001": ("T-001", "Likelihood reduced from 4 to 1", [
@@ -197,6 +209,9 @@ def slug(text: str) -> str:
 def main() -> None:
     risks = {r["risk_code"]: r for r in csv.DictReader(open(SAMPLE / "alajo_risks.csv", encoding="utf-8"))}
     actions = {a["action_code"]: a for a in csv.DictReader(open(SAMPLE / "alajo_treatments.csv", encoding="utf-8"))}
+    for code, (rcode, rtitle, title, owner, controls) in LIVE_ONLY.items():
+        actions[code] = {"risk_code": rcode, "title": title, "owner_username": owner, "controls": controls}
+        risks.setdefault(rcode, {"risk_code": rcode, "title": rtitle})
     made = []
     for i, (code, (kind, rows)) in enumerate(ACTIONS.items(), start=1):
         a = actions[code]
