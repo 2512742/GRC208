@@ -9,8 +9,9 @@ The files pass the app's checks: every PDF is accepted as evidence; `bad-files/r
 | Folder | Files | Use |
 |---|---|---|
 | `evidence/actions/` | One PDF per treatment action, `T-001` to `T-019` (see the table below) | Upload with **Complete with evidence** on that action |
-| `evidence/reassessments/` | `R-001`, `R-002`, `R-005`, `R-007` | Upload when **reassessing** that risk |
-| `evidence/risk/` | `R-015-compensating-controls-memo.pdf` | Upload on R-015's **Evidence** tab before requesting acceptance |
+| `evidence/risks/` | One risk assessment record per risk, `R-001` to `R-024` | **Already attached** to each risk on the live site (Evidence tab); nothing to do |
+| `evidence/reassessments/` | `R-001`, `R-002`, `R-005`, `R-007` evidence files; plus `R-001-reassessment-1/2-record` and `R-024-reassessment-1-record` | Upload the first four when **reassessing** that risk; the three records are **already attached** to past reassessments |
+| `evidence/risk/` | `R-015-compensating-controls-memo.pdf` | **Already attached** to R-015 (it supports its approved acceptance) |
 | `csv/` | `assets_demo_valid.csv` (3 rows), `risks_demo_valid.csv` (2 rows), `risks_demo_with_errors.csv` | **CSV import** |
 | `bad-files/` | `renamed-program.pdf` (a program disguised as a PDF) | Show that bad uploads are refused |
 

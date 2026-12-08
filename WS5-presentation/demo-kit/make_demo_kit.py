@@ -154,6 +154,46 @@ REASSESSMENTS: dict[str, tuple[str, str, list[tuple[str, str]]]] = {
 }
 
 
+# Risks added on the live site during testing (not in sample_data).
+LIVE_RISKS = [
+    {"risk_code": "R-023", "title": "Loyalty points fraud through API abuse", "asset_codes": "A-001;A-004",
+     "owner_username": "emmanuel", "likelihood": "3", "impact": "3", "category": "fraud", "obligations": "NDPA-02",
+     "threat": "Bots farming referral points", "vulnerability": "No rate limits on the referral API",
+     "business_impact": "Financial loss and customer complaints",
+     "rationale": "Seen in two peer fintechs this year; our API has the same gap.",
+     "source": "Added through the CSV import"},
+    {"risk_code": "R-024", "title": "Weak passwords on administrator accounts", "asset_codes": "A-001",
+     "owner_username": "emmanuel", "likelihood": "4", "impact": "5", "category": "data protection",
+     "obligations": "", "threat": "Attackers guessing or reusing administrator passwords",
+     "vulnerability": "Administrator accounts protected by passwords only, with no MFA",
+     "business_impact": "Full control of production systems and customer data",
+     "rationale": "Admin passwords are weak, so an attack is likely and the damage severe.",
+     "source": "Raised during the access review"},
+]
+
+# Records for reassessments made on the live site whose original files were test screenshots.
+LIVE_REASSESSMENTS = {
+    "R-001-reassessment-1": ("R-001", "Reassessment review note", "Residual reassessment 1 (21 Nov 2026)", [
+        ("Treatment action T-001 (row locking and idempotency keys)", "In progress; not yet deployed"),
+        ("Change in likelihood since the inherent assessment", "None: endpoints still unprotected"),
+        ("Change in impact", "None"),
+        ("Score held", "4 x 5 = 20, Critical")],
+        "No change: the score stays at 20 until T-001 is completed with evidence."),
+    "R-001-reassessment-2": ("R-001", "Control test result", "Residual reassessment 2 (29 Nov 2026)", [
+        ("Concurrent withdrawal test against the ledger (500 parallel requests)", "Negative balance reproduced: FAIL"),
+        ("Idempotency key check on repeated requests", "Not present: FAIL"),
+        ("Treatment action T-001", "In progress, due 9 Dec 2026"),
+        ("Score held", "4 x 5 = 20, Critical")],
+        "Not compliant on 29 Nov 2026. The score stays at 20; retest after T-001 is completed."),
+    "R-024-reassessment-1": ("R-024", "Reassessment evidence", "Residual reassessment 1 (30 Nov 2026), after T-019", [
+        ("MFA on administrator accounts (T-019)", "14 of 14 accounts enforced"),
+        ("Sign-in with password only", "Refused"),
+        ("Shared administrator accounts", "Removed"),
+        ("New score", "Likelihood 4 to 2, impact 5 to 4: 2 x 4 = 8, Medium")],
+        "Recommendation: record 8 as the residual risk; inherent 20 is kept in the history."),
+}
+
+
 class Doc(FPDF):
     def header(self) -> None:
         self.set_font("Helvetica", "B", 9)
@@ -250,6 +290,38 @@ def main() -> None:
         "Requested: acceptance for 6 months, decided by the CRO (the CISO owns this risk).",
         PEOPLE["adeola"])
     made.append(out)
+
+    assets = {a["asset_code"]: a["name"] for a in csv.DictReader(open(SAMPLE / "alajo_assets.csv", encoding="utf-8"))}
+    bands = lambda s: "Critical" if s >= 15 else "High" if s >= 10 else "Medium" if s >= 5 else "Low"  # noqa: E731
+    for i, r in enumerate(list(risks.values())[:22] + LIVE_RISKS, start=1):
+        if r["risk_code"] in ("R-023", "R-024") and r not in LIVE_RISKS:
+            continue
+        lk, im = int(r["likelihood"]), int(r["impact"])
+        score = lk * im
+        linked = [f"{c} {assets.get(c, '')}".strip() for c in r["asset_codes"].split(";") if c]
+        out = KIT / "evidence" / "risks" / f"{r['risk_code']}-risk-assessment-record.pdf"
+        pdf(out, "Risk assessment record", f"RAR-2026-{300 + i}", [
+            ("Risk", f"{r['risk_code']}: {r['title']}"),
+            ("Risk owner", PEOPLE.get(r["owner_username"], r["owner_username"])),
+            ("Category", r["category"] or "-"),
+            ("Assets", ", ".join(linked) or "-"),
+            ("Obligations", r["obligations"].replace(";", ", ") or "-"),
+            ("Identified through", r.get("source", "Risk workshop with the risk owner")),
+        ], f"Threat: {r['threat']}. Vulnerability: {r['vulnerability']}. Business impact: {r['business_impact']}.",
+            [("Likelihood (1 to 5)", str(lk)), ("Impact (1 to 5)", str(im)),
+             ("Score and band", f"{lk} x {im} = {score}, {bands(score)}"),
+             ("Against appetite (threshold 10)", "Above appetite" if score >= 10 else "Within appetite"),
+             ("Basis for the scores", r["rationale"])],
+            "This record supports the inherent assessment in RiskTrack. Later changes are recorded as "
+            "residual reassessments, each with its own evidence.", PEOPLE["omotayo"])
+        made.append(out)
+    for name, (rcode, kind, which, rows, conclusion) in LIVE_REASSESSMENTS.items():
+        title = next(r["title"] for r in list(risks.values()) + LIVE_RISKS if r["risk_code"] == rcode)
+        out = KIT / "evidence" / "reassessments" / f"{name}-record.pdf"
+        pdf(out, kind, f"RA-{name}", [("Risk", f"{rcode}: {title}"), ("Assessment", which)],
+            f"Record supporting {which.split(' (')[0].lower()} of {rcode} in RiskTrack.", rows, conclusion,
+            PEOPLE["omotayo"])
+        made.append(out)
 
     csvdir = KIT / "csv"
     csvdir.mkdir(parents=True, exist_ok=True)
