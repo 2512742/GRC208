@@ -133,6 +133,12 @@ def _seed_insert_only_rows(db: Session) -> None:
         "DELETE FROM treatment_decision",
         "UPDATE evidence SET original_name = 'other.pdf'",
         "DELETE FROM evidence",
+        # Emptying a file is allowed only as a recorded removal that changes nothing else:
+        "UPDATE evidence SET content = ''",
+        "UPDATE evidence SET content = '', removed_at = CURRENT_TIMESTAMP, removed_by_id = 1, "
+        "removed_reason = 'short'",
+        "UPDATE evidence SET content = '', removed_at = CURRENT_TIMESTAMP, removed_by_id = 1, "
+        "removed_reason = 'Personal data uploaded by mistake', original_name = 'x.pdf'",
         "UPDATE audit_log SET action = 'UPDATE'",
         "DELETE FROM audit_log",
     ],
@@ -141,6 +147,21 @@ def test_insert_only_tables_refuse_update_and_delete(db: Session, statement: str
     _seed_insert_only_rows(db)
     with expect_db_error(db, "insert-only"):
         db.exec(text(statement))  # type: ignore[call-overload]
+
+
+def test_evidence_file_can_be_removed_only_as_a_recorded_removal(db: Session) -> None:
+    _seed_insert_only_rows(db)
+    db.exec(  # type: ignore[call-overload]
+        text(
+            "UPDATE evidence SET content = :empty, removed_at = CURRENT_TIMESTAMP, "
+            "removed_by_id = 1, removed_reason = 'Personal data uploaded by mistake'"
+        ).bindparams(empty=b"")
+    )
+    row = db.exec(select(Evidence)).one()
+    db.refresh(row)
+    assert row.content == b"" and row.removed_reason and row.sha256 == "a" * 64
+    with expect_db_error(db, "insert-only"):  # and only once
+        db.exec(text("UPDATE evidence SET removed_reason = 'Another reason entirely'"))  # type: ignore[call-overload]
 
 
 def test_audit_chain_cannot_fork(db: Session) -> None:

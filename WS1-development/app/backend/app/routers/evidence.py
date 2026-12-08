@@ -10,7 +10,7 @@ from __future__ import annotations
 from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Response, UploadFile, status
-from sqlmodel import Session
+from sqlmodel import Session, select
 
 from app.core.auth import AuthContext, ensure, get_auth
 from app.core.permissions import Perm, Target
@@ -24,11 +24,13 @@ from app.models import (
     TreatmentDecision,
     User,
 )
-from app.models.enums import EvidenceTarget
+from app.models.enums import AuditAction, EvidenceTarget
 from app.models.records import EVIDENCE_MAX_BYTES
 from app.schemas.register import PersonRef
-from app.schemas.treatment import EvidenceOut
+from app.schemas.treatment import EvidenceOut, EvidenceRemoval
+from app.services import audit
 from app.services import treatment as tr
+from app.services.clock import now_utc
 from app.services.evidence import EvidenceRejected, check_evidence
 
 router = APIRouter(prefix="/evidence", tags=["evidence"])
@@ -51,6 +53,7 @@ def read_upload(file: UploadFile) -> bytes:
 
 def evidence_out(db: Session, row: Evidence, superseded_by: int | None = None) -> EvidenceOut:
     uploader = db.get(User, row.uploaded_by_id)
+    remover = db.get(User, row.removed_by_id) if row.removed_by_id else None
     return EvidenceOut(
         id=row.id,
         target_type=row.target_type,
@@ -65,6 +68,9 @@ def evidence_out(db: Session, row: Evidence, superseded_by: int | None = None) -
         uploaded_by=PersonRef.model_validate(uploader),
         uploaded_at=row.uploaded_at,
         download_url=f"/api/evidence/{row.id}/download",
+        removed_at=row.removed_at,
+        removed_by=remover.full_name if remover else None,
+        removed_reason=row.removed_reason,
     )
 
 
@@ -169,6 +175,8 @@ def download_evidence(
     row = db.get(Evidence, evidence_id)
     if row is None or row.content is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Evidence not found.")
+    if row.removed_at is not None:
+        raise HTTPException(status.HTTP_410_GONE, "This file was removed for data protection.")
     ascii_name = row.original_name.encode("ascii", "replace").decode().replace('"', "'")
     return Response(
         content=row.content,
@@ -183,3 +191,43 @@ def download_evidence(
             "Content-Security-Policy": "default-src 'none'; sandbox",
         },
     )
+
+
+@router.post("/{evidence_id}/remove", response_model=EvidenceOut)
+def remove_evidence_file(
+    evidence_id: int,
+    body: EvidenceRemoval,
+    ctx: AuthContext = Depends(get_auth),
+    db: Session = Depends(get_session),
+) -> EvidenceOut:
+    """Erase a file's bytes for data protection (administrators only). The record stays, marked
+    removed with who, when and why, and the removal is written to the audit log."""
+    ensure(db, ctx, Perm.REMOVE_EVIDENCE_FILE, object_type="evidence", object_id=evidence_id)
+    row = db.get(Evidence, evidence_id)
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Evidence not found.")
+    if row.removed_at is not None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "This file has already been removed.")
+    if row.storage_path:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Files stored on disk can't be removed here.")
+    row.content = b""
+    row.removed_at = now_utc()
+    row.removed_by_id = ctx.actor.user_id
+    row.removed_reason = body.reason.strip()
+    db.add(row)
+    audit.record(
+        db,
+        AuditAction.UPDATE,
+        ctx.audit_actor,
+        object_type="evidence",
+        object_id=row.id,
+        before={"file": row.original_name, "sha256": row.sha256, "size_bytes": row.size_bytes},
+        after={"removed": True, "reason": row.removed_reason},
+        detail=(
+            f"Evidence file '{row.original_name}' removed for data protection: {row.removed_reason}"
+        ),
+    )
+    db.commit()
+    db.refresh(row)
+    superseded = db.exec(select(Evidence.id).where(Evidence.supersedes_id == row.id)).first()
+    return evidence_out(db, row, superseded)

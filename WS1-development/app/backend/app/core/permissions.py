@@ -38,6 +38,7 @@ class Perm(StrEnum):
     VIEW_ALL = "view_all"  # registers, records, evidence download
     EXPORT_REPORTS = "export_reports"
     VIEW_AUDIT = "view_audit"  # audit log and integrity check
+    REMOVE_EVIDENCE_FILE = "remove_evidence_file"  # data-protection erasure of a file's bytes
 
 
 P = Perm
@@ -46,7 +47,14 @@ READ_ONLY = frozenset({P.VIEW_ALL, P.EXPORT_REPORTS})
 # Role-level policy: the §2.1 table. Record rules below narrow some of these further.
 ROLE_PERMISSIONS: dict[Role, frozenset[Perm]] = {
     Role.ADMIN: READ_ONLY
-    | {P.MANAGE_USERS, P.MANAGE_SETTINGS, P.MANAGE_REGISTER, P.IMPORT_CSV, P.VIEW_AUDIT},
+    | {
+        P.MANAGE_USERS,
+        P.MANAGE_SETTINGS,
+        P.MANAGE_REGISTER,
+        P.IMPORT_CSV,
+        P.VIEW_AUDIT,
+        P.REMOVE_EVIDENCE_FILE,
+    },
     Role.ANALYST: READ_ONLY
     | {
         P.MANAGE_REGISTER,

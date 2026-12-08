@@ -95,6 +95,13 @@ class EvidenceOut(BaseModel):
     uploaded_by: PersonRef
     uploaded_at: datetime
     download_url: str
+    removed_at: datetime | None = None
+    removed_by: str | None = None
+    removed_reason: str | None = None
+
+
+class EvidenceRemoval(BaseModel):
+    reason: str = Field(min_length=10, max_length=500)
 
 
 class AcceptanceCreate(BaseModel):

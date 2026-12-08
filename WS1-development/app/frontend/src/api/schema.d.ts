@@ -340,6 +340,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/evidence/{evidence_id}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remove Evidence File
+         * @description Erase a file's bytes for data protection (administrators only). The record stays, marked
+         *     removed with who, when and why, and the removal is written to the audit log.
+         */
+        post: operations["remove_evidence_file_api_evidence__evidence_id__remove_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -1582,6 +1603,12 @@ export interface components {
             mime_type: string;
             /** Original Name */
             original_name: string;
+            /** Removed At */
+            removed_at?: string | null;
+            /** Removed By */
+            removed_by?: string | null;
+            /** Removed Reason */
+            removed_reason?: string | null;
             /** Sha256 */
             sha256: string;
             /** Size Bytes */
@@ -1600,6 +1627,11 @@ export interface components {
              */
             uploaded_at: string;
             uploaded_by: components["schemas"]["PersonRef"];
+        };
+        /** EvidenceRemoval */
+        EvidenceRemoval: {
+            /** Reason */
+            reason: string;
         };
         /**
          * EvidenceTarget
@@ -3166,6 +3198,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_evidence_file_api_evidence__evidence_id__remove_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                evidence_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvidenceRemoval"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceOut"];
                 };
             };
             /** @description Validation Error */

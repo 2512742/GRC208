@@ -17,7 +17,8 @@ GENESIS_HASH = "0" * 64  # prev_hash of the first audit entry
 
 
 class Evidence(SQLModel, table=True):
-    """An uploaded file attached to a record. Insert-only: never edited or deleted.
+    """An uploaded file attached to a record. Insert-only: never edited or deleted, except that
+    an administrator may erase a file's bytes for data protection (see removed_at).
 
     A mistake is fixed by uploading a new file whose `supersedes_id` points at the old one.
     Bytes live in the database (hosted) or on disk (`storage_path`, container option).
@@ -49,6 +50,12 @@ class Evidence(SQLModel, table=True):
     supersedes_id: int | None = Field(default=None, foreign_key="evidence.id", ondelete="RESTRICT")
     uploaded_by_id: int = Field(foreign_key="user_account.id", ondelete="RESTRICT")
     uploaded_at: datetime = Field(default_factory=now_utc, sa_type=UTCDateTime, nullable=False)
+    # Data-protection removal (NDPA erasure): an administrator erases the file's bytes (content
+    # becomes empty) with a reason. The row stays as a tombstone so history and audit agree; the
+    # database guard allows this one change and nothing else.
+    removed_at: datetime | None = Field(default=None, sa_type=UTCDateTime, nullable=True)
+    removed_by_id: int | None = Field(default=None)
+    removed_reason: str | None = Field(default=None, max_length=500)
 
 
 class AuditLog(SQLModel, table=True):

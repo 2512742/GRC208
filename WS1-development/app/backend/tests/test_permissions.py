@@ -38,6 +38,7 @@ EXPECTED = {
         "view_all",
         "export_reports",
         "view_audit",
+        "remove_evidence_file",  # data-protection erasure of a file's bytes, with a reason
     },
     Role.ANALYST: {
         "manage_register",
