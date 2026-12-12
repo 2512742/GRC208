@@ -24,7 +24,7 @@ GRC208 Group 1. Script by Omotayo Akinola, checked against the live app by Ocen 
 1. Create the risk for scene 6: as `omotayo`, a new risk **"Shared administrator account on the reporting database"**, owner **Adeola Bamigboye**, asset A-012 Reporting database, likelihood 2, impact 5 (score 10). As `adeola`, on that risk: Acceptance tab, Request risk acceptance (justification of 30+ characters, expiry in 3 months). It stays pending.
 2. Take a backup (file and Neon).
 3. After the rehearsal, restore that backup, so the final recording starts from the same state.
-4. Before the final recording, check the four sign-ins: `omotayo`, `emmanuel`, `adeola`, `kelechi`, `ernestina`.
+4. Before the final recording, check the five sign-ins: `omotayo`, `emmanuel`, `adeola`, `kelechi`, `ernestina`.
 
 ## Scene 1, 0:00 to 0:45: Omotayo
 
