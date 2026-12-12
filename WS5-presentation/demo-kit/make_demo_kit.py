@@ -169,6 +169,16 @@ LIVE_RISKS = [
      "business_impact": "Full control of production systems and customer data",
      "rationale": "Admin passwords are weak, so an attack is likely and the damage severe.",
      "source": "Raised during the access review"},
+    {"risk_code": "R-025", "title": "Shared administrator account on the reporting database",
+     "asset_codes": "A-012", "owner_username": "adeola", "likelihood": "2", "impact": "5", "category": "access",
+     "obligations": "NDPA-02",
+     "threat": "Misuse of the shared administrator account by an insider or someone who learns the password",
+     "vulnerability": "The account is shared, so actions cannot be traced to one person, and the password is "
+     "rarely changed",
+     "business_impact": "Unauthorised access to customer reporting data, with no way to tell who did it; NDPA breach",
+     "rationale": "Only three trusted administrators know the password, so misuse is unlikely, but the database "
+     "holds all customer reporting data, so the impact would be severe.",
+     "source": "Raised by the CISO; acceptance requested until PAM is funded"},
 ]
 
 # Records for reassessments made on the live site whose original files were test screenshots.
@@ -294,7 +304,7 @@ def main() -> None:
     assets = {a["asset_code"]: a["name"] for a in csv.DictReader(open(SAMPLE / "alajo_assets.csv", encoding="utf-8"))}
     bands = lambda s: "Critical" if s >= 15 else "High" if s >= 10 else "Medium" if s >= 5 else "Low"  # noqa: E731
     for i, r in enumerate(list(risks.values())[:22] + LIVE_RISKS, start=1):
-        if r["risk_code"] in ("R-023", "R-024") and r not in LIVE_RISKS:
+        if r["risk_code"] in ("R-023", "R-024", "R-025") and r not in LIVE_RISKS:
             continue
         lk, im = int(r["likelihood"]), int(r["impact"])
         score = lk * im

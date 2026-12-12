@@ -21,8 +21,8 @@ GRC208 Group 1. Script by Omotayo Akinola, checked against the live app by Ocen 
 
 ## Preparation (Ocen, before the rehearsal)
 
-1. Create the risk for scene 6: as `omotayo`, a new risk **"Shared administrator account on the reporting database"**, owner **Adeola Bamigboye**, asset A-012 Reporting database, likelihood 2, impact 5 (score 10). As `adeola`, on that risk: Acceptance tab, Request risk acceptance (justification of 30+ characters, expiry in 3 months). It stays pending.
-2. Take a backup (file and Neon).
+1. **Done 12 Dec (R-025).** Create the risk for scene 6: as `omotayo`, a new risk **"Shared administrator account on the reporting database"**, owner **Adeola Bamigboye**, asset A-012 Reporting database, likelihood 2, impact 5 (score 10). As `adeola`, on that risk: Acceptance tab, Request risk acceptance (justification of 30+ characters, expiry in 3 months). It stays pending.
+2. Take a backup (file and Neon). **Done 12 Dec: `risktrack-20261212-0326`.**
 3. After the rehearsal, restore that backup, so the final recording starts from the same state.
 4. Before the final recording, check the five sign-ins: `omotayo`, `emmanuel`, `adeola`, `kelechi`, `ernestina`.
 
@@ -80,7 +80,7 @@ On screen (Ocen drives and speaks):
 
 - As Emmanuel, on the new risk: Acceptance tab, Request risk acceptance, with the justification "Dual approval is in place. The remaining risk is monitored by the Head of Engineering and reviewed quarterly." and an expiry date.
 - Then he signs in as Adeola and opens Acceptances.
-- On the prepared request for **"Shared administrator account on the reporting database"**, a risk Adeola owns, the Approve button is disabled with the message "You own this risk, so another approver must decide".
+- On the prepared request for **R-025 "Shared administrator account on the reporting database"**, a risk Adeola owns, the Approve button is disabled with the message "You own this risk, so another approver must decide".
 - Then she approves Emmanuel's new request with a comment.
 
 Ocen says: A score of 10 is still above appetite, so Emmanuel, the owner, requests a formal acceptance, with a justification and an expiry date. Now I sign in as Adeola, the CISO. Here is a request on a risk she owns, and the system blocks her from deciding it, saying another approver must decide. When the CISO owns a risk, the CRO decides instead. For Emmanuel's request, Adeola is a different, authorised person, so she approves it with a comment. Nobody approves their own risk, and the server enforces this, not just the screen.
