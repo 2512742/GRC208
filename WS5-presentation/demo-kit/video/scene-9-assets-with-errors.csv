@@ -1,0 +1,7 @@
+asset_code,name,asset_type,service_code,owner_username,classification,obligations,description
+,Wallet adjustment tool,application,S1,emmanuel,confidential,NDPA-02,Back-office tool for correcting customer wallet balances
+,Core banking mainframe,mainframe,S1,emmanuel,confidential,,Asset type that does not exist
+,,application,S2,anita,internal,,Name missing
+,Partner bank settlement API,api,S9,emmanuel,confidential,,Service S9 does not exist
+,Wallet ledger,database,S1,emmanuel,confidential,,Already in the register
+,Wallet adjustment tool,application,S1,emmanuel,confidential,NDPA-02,Repeats row 2

@@ -366,6 +366,48 @@ def main() -> None:
                     "A-999 does not exist"])
         w.writerow(["", "Valid row: weak passwords on staff laptops", "A-001", "emmanuel", "3", "3", "access",
                     "NDPA-02", "Duplicate of row 2", "v", "b", "r", "Same title as row 2"])
+    # Files for the recorded video (Omotayo's script): scenes 4, 5 and 9.
+    scenes = KIT / "video"
+    risk_title = "Insider abuse of the wallet adjustment tool"
+    pdf(scenes / "scene-4-dual-approval-configuration-record.pdf", "Dual approval configuration record",
+        "EV-2026-1201", [
+            ("Treatment action", "Require a second approver for wallet adjustments"),
+            ("Risk", f"{risk_title} (created in scene 3)"),
+            ("Action owner", PEOPLE["emmanuel"]),
+            ("Controls", "ISO 27001 A.5.3 (separate conflicting duties), NIST CSF PR.AA"),
+        ], "Change record showing that wallet adjustments now need a second approver.",
+        [("Second approver required for every wallet adjustment", "On; the requester cannot approve"),
+         ("Test: one administrator posts and approves the same adjustment", "Refused"),
+         ("Adjustments above N100,000", "Also need the Head of Finance"),
+         ("Daily adjustment report", "Sent to Internal Audit")],
+        "Result: the action is complete. The risk should now be reassessed by the GRC analyst.",
+        PEOPLE["emmanuel"])
+    pdf(scenes / "scene-5-reassessment-evidence.pdf", "Reassessment evidence", "RA-2026-210", [
+        ("Risk", f"{risk_title} (created in scene 3)"),
+        ("Follows action", "Require a second approver for wallet adjustments"),
+        ("Proposed change", "Likelihood 4 to 2; impact stays 5"),
+    ], "Review of the approval setting after the action was completed.",
+        [("Approval setting in production", "Second approver enforced"),
+         ("Self-approval attempts in 7 days", "3, all refused"),
+         ("Why impact stays at 5", "One approved adjustment can still move a large balance")],
+        "Recommendation: record 2 x 5 = 10 as the residual risk.", PEOPLE["omotayo"])
+    with open(scenes / "scene-9-assets-with-errors.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["asset_code", "name", "asset_type", "service_code", "owner_username", "classification",
+                    "obligations", "description"])
+        w.writerow(["", "Wallet adjustment tool", "application", "S1", "emmanuel", "confidential", "NDPA-02",
+                    "Back-office tool for correcting customer wallet balances"])
+        w.writerow(["", "Core banking mainframe", "mainframe", "S1", "emmanuel", "confidential", "",
+                    "Asset type that does not exist"])
+        w.writerow(["", "", "application", "S2", "anita", "internal", "", "Name missing"])
+        w.writerow(["", "Partner bank settlement API", "api", "S9", "emmanuel", "confidential", "",
+                    "Service S9 does not exist"])
+        w.writerow(["", "Wallet ledger", "database", "S1", "emmanuel", "confidential", "",
+                    "Already in the register"])
+        w.writerow(["", "Wallet adjustment tool", "application", "S1", "emmanuel", "confidential", "NDPA-02",
+                    "Repeats row 2"])
+    made += sorted(scenes.iterdir())
+
     bad = KIT / "bad-files"
     bad.mkdir(parents=True, exist_ok=True)
     # An executable header in a file named .pdf: the upload check must refuse it. Harmless bytes.

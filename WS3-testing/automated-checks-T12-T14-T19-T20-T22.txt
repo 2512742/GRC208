@@ -1,0 +1,38 @@
+RiskTrack automated checks for the tests that need direct API or database access
+(T12, T14, T19, T20, T22). Run on 12 Dec 2026 06:03 EAT from commit c0f02a6, SQLite test database.
+Each test calls the server directly, so it sees the HTTP 403 refusal and the DENIED audit entry that a browser hides behind a disabled button; the T22 tests tamper with the audit log in the database and check that verification reports it.
+
+tests/test_audit_chain.py::test_t22_edited_content_is_detected PASSED   
+tests/test_audit_chain.py::test_t22_deleted_entry_is_detected PASSED    
+tests/test_audit_chain.py::test_t22_rehashed_forgery_still_breaks_the_next_link PASSED
+tests/test_audit_settings_api.py::test_t22_verify_through_the_api_then_detect_tampering PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[assess_risk] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[create_action] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[create_risk] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[decide_acceptance] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[decide_treatment] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[edit_own_risk_limited] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[edit_risk] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[import_csv] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[manage_register] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[manage_settings] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[manage_users] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[remove_evidence_file] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[request_acceptance] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[update_action] PASSED
+tests/test_permissions.py::test_t19_auditor_can_change_nothing[upload_evidence] PASSED
+tests/test_permissions.py::test_t12_owner_role_can_never_decide_acceptance PASSED
+tests/test_permissions.py::test_t20_analyst_cannot_decide_acceptance PASSED
+tests/test_permissions.py::test_t14_ciso_owned_risk_blocks_ciso_and_leaves_cro_eligible PASSED
+tests/test_register_api.py::test_t19_only_analysts_and_admins_change_the_register[emmanuel] PASSED
+tests/test_register_api.py::test_t19_only_analysts_and_admins_change_the_register[kelechi] PASSED
+tests/test_register_api.py::test_t19_only_analysts_and_admins_change_the_register[ernestina] PASSED
+tests/test_treatment_api.py::test_t12_owner_cannot_approve_own_request_and_attempt_is_audited PASSED
+tests/test_treatment_api.py::test_t14_ciso_owned_risk_only_cro_may_decide PASSED
+tests/test_treatment_api.py::test_t20_analyst_and_auditor_cannot_decide PASSED
+tests/test_users_api.py::test_t19_t20_non_admins_cannot_create_users_and_attempt_is_audited[omotayo] PASSED
+tests/test_users_api.py::test_t19_t20_non_admins_cannot_create_users_and_attempt_is_audited[emmanuel] PASSED
+tests/test_users_api.py::test_t19_t20_non_admins_cannot_create_users_and_attempt_is_audited[kelechi] PASSED
+tests/test_users_api.py::test_t19_t20_non_admins_cannot_create_users_and_attempt_is_audited[ernestina] PASSED
+tests/test_users_api.py::test_t19_auditor_cannot_change_a_user PASSED   
+====================== 33 passed, 459 deselected in 2.79s ======================
