@@ -44,7 +44,7 @@ Done by Ebere on 29 and 30 Nov 2026 on her test risk R-024; all 11 passed. Scree
 
 | ID | What to do | Expected | Actual | Result | Date | Screenshot |
 |---|---|---|---|---|---|---|
-| T12 | As `omotayo`: create "TEST Anita: CISO-owned risk" with owner **Adeola**, L2 × I5. As `adeola`: open it → Acceptance tab → Request risk acceptance (justification of 30+ characters, expiry in 3 months). Then Acceptances → try "Approve or reject" on it. | Adeola cannot decide her own request; the reason is shown | | | | |
+| T12 | As `omotayo`: create "TEST Anita: CISO-owned risk" with owner **Adeola**, L2 × I5. As `adeola`: open it → Acceptance tab → Request risk acceptance (justification of 30+ characters, expiry in 3 months). Then Acceptances → try "Approve or reject" on it. | Adeola cannot decide her own request; the reason is shown | Approval button was greyed out when logged in as the request owner. No HTTP 403 response or DENIED audit entry was verified.| Partial	|13 Dec | T12-Anita.png|
 | T13 | As `omotayo`: create "TEST Anita: owner risk" with owner **Anita**, L2 × I5. As `anita`: request acceptance on it. As `adeola`: approve it. | Approved; decision date and expiry shown on the request | | | | |
 | T14 | As `kelechi`: approve the T12 request (Adeola's own risk). | Kelechi (CRO) can approve where the CISO could not | | | | |
 | T15 | As `anita`: request acceptance on another TEST risk with a justification under 30 characters, then with an expiry date in the past. | Both refused | | | | |
