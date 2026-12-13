@@ -8,8 +8,11 @@ Owner: Farida Baberin-Yor Beacher
 
 | Field | Value |
 |---|---|
-| HTTPS link | [not recorded yet] |
+| Video file | `WS5-presentation/video/RiskTrack-demo-video.mp4` (subtitles: `RiskTrack-demo-video.srt`) |
+| HTTPS link | [Farida: upload the file above to OneDrive, SharePoint or YouTube (unlisted) and paste the link here] |
 | Host | |
-| Recorded on | |
-| Duration | |
+| Recorded on | 12 Dec 2026 |
+| Duration | 8 min 4 s |
 | Viewing access checked from a logged-out browser (date, by whom) | |
+
+Fallback only: the file on GitHub, https://github.com/2512742/GRC208/blob/main/WS5-presentation/video/RiskTrack-demo-video.mp4 (GitHub offers it as a download rather than playing it, so use an approved host for the submission link).
