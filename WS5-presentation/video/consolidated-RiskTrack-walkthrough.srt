@@ -291,25 +291,53 @@ export, sign-in and refused attempt.
 …and verify the chain: every entry is linked to the one before, so any edit or deletion would show.
 
 74
-00:07:30,030 --> 00:07:33,990
-Download the template, then upload a file with deliberate mistakes.
+00:07:30,030 --> 00:07:36,350
+I'm Ouabo, and I built the CSV import. I download the
 
 75
-00:07:34,370 --> 00:07:36,830
-Nothing is created until we confirm.
+00:07:36,390 --> 00:07:40,330
+template and upload a file with deliberate mistakes.
 
 76
-00:07:38,310 --> 00:07:42,890
-Each row's result with its reason: 1 valid, 3 rejected, 2 duplicates.
+00:07:40,750 --> 00:07:47,010
+The preview shows each row's results, with a reason for every
 
 77
-00:07:43,110 --> 00:07:45,710
-Duplicates are blocked even on re-upload.
+00:07:47,050 --> 00:07:49,650
+rejected row and every duplicate.
 
 78
-00:07:48,350 --> 00:07:52,910
-The valid row is committed; the file is kept as evidence and the import is logged.
+00:07:50,790 --> 00:07:56,970
+Nothing is created until I confirm. I commit the valid row, even
 
 79
-00:07:53,000 --> 00:08:04,040
-Testing, value and limits. All 32 planned test cases pass: run by hand on the live site and by 491 automated tests. Value: one register, one scoring method, traceable decisions. Limits: the audit log shows tampering but can't prevent it; appetite is one threshold; the naira impact scale is a later proposal.
+00:07:57,010 --> 00:08:02,370
+if the same file is uploaded twice, as the duplicates are blocked.
+
+80
+00:08:02,630 --> 00:08:07,750
+Good evening, I'm Ebere Amelia Ikechukwu, the QA lead.
+
+81
+00:08:08,230 --> 00:08:13,730
+We ran the 32 planned test cases on the live site, plus automated tests,
+
+82
+00:08:14,090 --> 00:08:18,090
+and every result and correction is in the test record.
+
+83
+00:08:18,610 --> 00:08:23,870
+For the Alajo, the value is one register, one scoring method,
+
+84
+00:08:23,990 --> 00:08:30,170
+and traceable decisions. We also know the limits, the audit log shows tampering,
+
+85
+00:08:30,210 --> 00:08:36,290
+but cannot prevent it. Appetite is a single threshold, and the naira impact scale
+
+86
+00:08:36,330 --> 00:08:40,550
+is a proposal for a later version. Thank you.
