@@ -84,7 +84,7 @@ Revision 3 (19 Nov 2026): hosting decided as **Vercel + Neon PostgreSQL** (proje
 | D5 | Sample management risk report (exported by the app) | Deliverable 5 | `WS4-documentation/report/sample-management-report.pdf` | WS1 |
 | D6 | Contribution record | Deliverable 6 | `docs/contributions.md`, report §6.2, each member's `submission.md` | WS6 |
 | D7 | Abstract (200 to 300 words) | E-Campus | `WS5-presentation/abstract.md` | WS6 |
-| D8 | Project documentation PDF in the ICDFA template | E-Campus | `WS4-documentation/report/GRC208_Group1_Project_Documentation.pdf` | WS4 |
+| D8 | Project documentation PDF in the ICDFA template | E-Campus | `WS4-documentation/report/consolidated-GRC208_Group1_Project_Documentation.pdf` | WS4 |
 | D9 | 8 to 12 minute demo video (link only) | E-Campus | `WS5-presentation/video/demo-video-link.md` | WS5 |
 | D10 | 10 to 12 presentation slides | E-Campus | `WS5-presentation/slides/GRC208_Group1_Slides.pdf` | WS5 |
 | D11 | Defence preparation notes | Defence | `WS5-presentation/defence-notes.md` | WS5 |
@@ -631,7 +631,7 @@ Record each failure and its fix as "corrections made", which the brief asks for 
 ## 7. Non-code deliverables
 
 ### 7.1 Report (ICDFA template → PDF), owner WS4
-Fill in `WS4-documentation/report/GRC208_Group1_Project_Documentation.docx`, delete the guidance text, keep its styles, avoid em-dashes, export to PDF.
+Fill in `WS4-documentation/report/consolidated-GRC208_Group1_Project_Documentation.docx`, delete the guidance text, keep its styles, avoid em-dashes, export to PDF.
 
 | Template section | Content |
 |---|---|

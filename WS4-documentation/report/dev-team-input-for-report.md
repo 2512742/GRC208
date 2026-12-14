@@ -153,7 +153,7 @@ We tested in three ways. (1) **Automated tests:** 491 backend tests (95% code co
 
 | Deliverable | Version or location | Handover notes |
 |---|---|---|
-| Report and slides | `GRC208_Group1_Project_Documentation.pdf`, `GRC208_Group1_Slides.pdf` | [Final date] |
+| Report and slides | `consolidated-GRC208_Group1_Project_Documentation.pdf`, `GRC208_Group1_Slides.pdf` | [Final date] |
 | Source and configuration | https://github.com/2512742/GRC208, tag `v1.0` | Installation in `WS1-development/app/README.md`; deployment in `deploy/vps/README.md` |
 | Evidence | `WS3-testing/evidence/`, `WS3-testing/test-record.md`, `WS3-testing/manual-evidence/` | All data fictional; no passwords or personal data |
 | Video demonstration | [HTTPS link] | Viewing access checked from a signed-out browser |
