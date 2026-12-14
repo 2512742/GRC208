@@ -10,7 +10,7 @@ Owner: Farida Baberin-Yor Beacher
 |---|---|
 | Video file | `WS5-presentation/video/consolidated-RiskTrack-walkthrough.mp4` (subtitles: `consolidated-RiskTrack-walkthrough.srt`) |
 | HTTPS link | https://icdfaacademy.sharepoint.com/:v:/r/_layouts/15/stream.aspx?id=%2FShared%20Documents%2FCapstone%20Video%20Presentation%2Fconsolidated%2DRiskTrack%2Dwalkthrough%2Emp4&share=cQoAW3kG%5FOnsQrcBRefEMHcuEgUEqx65D4yI4DwXRsPHQNyCdw |
-| Host | |
+| Host | SharePoint |
 | Recorded on | 12 Dec 2026 (consolidated edit 14 Dec 2026) |
 | Duration | 8 min 44 s |
 | Viewing access checked from a logged-out browser (date, by whom) | |
