@@ -4,9 +4,9 @@ Paste section 1 into the E-Campus "Additional information / your contribution" b
 
 ## 1. Additional information / your contribution
 
-I was a member of WS5 Presentation, responsible for the slides. I finished the 12 slides (GRC208_Group1_Slides.pptx), kept them plain and consistent with the report, and checked that every screenshot on them is labelled with its evidence ID (D1, E02, E11, E17). For peer verification, I checked that the slides match Farida's video script.
+I was a member of WS5 Presentation, responsible for the slides. I finished the 12 slides (consolidated-GRC208_Group1_Slides.pptx), kept them plain and consistent with the report, and checked that every screenshot on them is labelled with its evidence ID (D1, E02, E11, E17). For peer verification, I checked that the slides match Farida's video script.
 
-Evidence: WS5-presentation/slides/GRC208_Group1_Slides.pptx
+Evidence: WS5-presentation/slides/consolidated-GRC208_Group1_Slides.pptx
 
 ## 2. AI-use declaration
 

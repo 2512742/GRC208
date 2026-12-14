@@ -86,7 +86,7 @@ Revision 3 (19 Nov 2026): hosting decided as **Vercel + Neon PostgreSQL** (proje
 | D7 | Abstract (200 to 300 words) | E-Campus | `WS5-presentation/abstract.md` | WS6 |
 | D8 | Project documentation PDF in the ICDFA template | E-Campus | `WS4-documentation/report/consolidated-GRC208_Group1_Project_Documentation.pdf` | WS4 |
 | D9 | 8 to 12 minute demo video (link only) | E-Campus | `WS5-presentation/video/demo-video-link.md` | WS5 |
-| D10 | 10 to 12 presentation slides | E-Campus | `WS5-presentation/slides/GRC208_Group1_Slides.pdf` | WS5 |
+| D10 | 10 to 12 presentation slides | E-Campus | `WS5-presentation/slides/consolidated-GRC208_Group1_Slides.pdf` | WS5 |
 | D11 | Defence preparation notes | Defence | `WS5-presentation/defence-notes.md` | WS5 |
 | D12 | Personal portal fields (contribution text, AI-use declaration, receipt) × 17 | E-Campus | `WS<n>-<workstream>/members/<NN-name>/submission.md` | Each member |
 

@@ -9,7 +9,7 @@ Every member submits individually on E-Campus (GRC208, Capstone Project, attempt
 | Research / project abstract | Shared (same text for everyone, also in the PDF) | `WS5-presentation/abstract.md` | Rich text, so paste the text (about 200 to 300 words) |
 | Full project documentation (PDF) | Shared | `WS4-documentation/report/consolidated-GRC208_Group1_Project_Documentation.pdf` | PDF, max 64 MB |
 | Additional information / your contribution | **Personal** | `WS<n>-<workstream>/members/<NN-name>/submission.md` §1 | Rich text |
-| Presentation slides | Shared | `WS5-presentation/slides/GRC208_Group1_Slides.pdf` (and the `.pptx` source) | PDF, PowerPoint or OpenDocument |
+| Presentation slides | Shared | `WS5-presentation/slides/consolidated-GRC208_Group1_Slides.pdf` (and the `.pptx` source) | PDF, PowerPoint or OpenDocument |
 | Demonstration video link | Shared | `WS5-presentation/video/demo-video-link.md` | HTTPS link only, never the video file |
 | AI-use declaration (checkbox, tools used, how you used them) | **Personal** | `WS<n>-<workstream>/members/<NN-name>/submission.md` §2 | Checkbox and text |
 

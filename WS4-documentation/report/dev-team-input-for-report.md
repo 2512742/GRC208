@@ -23,7 +23,7 @@ For Ponsel, from Ocen (WS1), 12 Dec 2026. Text and tables ready to paste, arrang
 | Source code and working files | https://github.com/2512742/GRC208 (folder `WS1-development/app`); final version tagged `v1.0` before submission |
 | Demonstration recording | [HTTPS link from Farida] |
 | Deployment | https://thealajo.tinex.tech. Demo accounts are listed in Appendix C; the password is shared with the instructor privately, never in the report |
-| Presentation slides | `GRC208_Group1_Slides.pdf` (exported from `WS5-presentation/slides/GRC208_Group1_Slides.pptx`) |
+| Presentation slides | `consolidated-GRC208_Group1_Slides.pdf` (exported from `WS5-presentation/slides/consolidated-GRC208_Group1_Slides.pptx`) |
 
 ## 2.3 Technologies (update: the template wants a version column)
 
@@ -153,7 +153,7 @@ We tested in three ways. (1) **Automated tests:** 491 backend tests (95% code co
 
 | Deliverable | Version or location | Handover notes |
 |---|---|---|
-| Report and slides | `consolidated-GRC208_Group1_Project_Documentation.pdf`, `GRC208_Group1_Slides.pdf` | [Final date] |
+| Report and slides | `consolidated-GRC208_Group1_Project_Documentation.pdf`, `consolidated-GRC208_Group1_Slides.pdf` | [Final date] |
 | Source and configuration | https://github.com/2512742/GRC208, tag `v1.0` | Installation in `WS1-development/app/README.md`; deployment in `deploy/vps/README.md` |
 | Evidence | `WS3-testing/evidence/`, `WS3-testing/test-record.md`, `WS3-testing/manual-evidence/` | All data fictional; no passwords or personal data |
 | Video demonstration | [HTTPS link] | Viewing access checked from a signed-out browser |
